@@ -14,6 +14,7 @@ import {
   Skeleton,
   Separator,
 } from '@chakra-ui/react';
+import { useIntl } from 'react-intl';
 import { ProductCard } from './ProductCard';
 // The hook's IJaenProduct is the real shape, so it is imported rather than
 // restated. A near-copy of it used to live here and the two had drifted:
@@ -37,6 +38,8 @@ const RezepteIndex: FC<IRezepteIndexProps> = ({
   abcProducts,
   ...props
 }) => {
+  const intl = useIntl();
+
   const [selectedTag, setSelectedTag] = useState<string | null>(null);
 
   // Combine all products into one array for filtering
@@ -111,7 +114,10 @@ const RezepteIndex: FC<IRezepteIndexProps> = ({
             variant={selectedTag === null ? 'solid' : 'outline'}
             onClick={() => setSelectedTag(null)}
           >
-            Alle
+            {intl.formatMessage({
+              id: 'RecipesFilterAll',
+              defaultMessage: 'Alle',
+            })}
           </Button>
         </WrapItem>
         {/* Add 'Neu' to the filter buttons */}
@@ -131,7 +137,10 @@ const RezepteIndex: FC<IRezepteIndexProps> = ({
       {!selectedTag && (
         <>
           <Heading as="h2" size="lg" mt={8}>
-            Neue Rezepte
+            {intl.formatMessage({
+              id: 'RecipesNewest',
+              defaultMessage: 'Neue Rezepte',
+            })}
           </Heading>
           <Skeleton loading={!!loading}>
             <Grid
@@ -158,7 +167,10 @@ const RezepteIndex: FC<IRezepteIndexProps> = ({
       )}
       {/* Alphabetical Shortcuts */}
       <Heading as="h2" size="lg" mt={8}>
-        Alle Rezepte - nach Buchstaben sortiert
+        {intl.formatMessage({
+          id: 'RecipesAlphabetical',
+          defaultMessage: 'Alle Rezepte - nach Buchstaben sortiert',
+        })}
       </Heading>
       <Skeleton loading={!!loading}>
         <Wrap gap={2} justify="center" mb={4}>

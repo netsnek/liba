@@ -57,6 +57,18 @@ export const messagesDe = {
   NavSearch: 'Suche',
   LanguageSwitcherLabel: 'Sprache',
 
+  // The three-word eyebrow above the hero, set in the handwritten face and
+  // separated by coloured middots. Three keys rather than one string, because
+  // the middots are markup and each word is sized independently.
+  EyebrowHealthy: 'Gesund',
+  EyebrowSimple: 'Einfach',
+  EyebrowHonest: 'Ehrlich',
+  // The hero's and the Pains section's contact buttons. The same invitation
+  // also sits on the Sweets and LastCall buttons, which carry their own keys
+  // because those two are section-specific fields; all four German values are
+  // identical and the translations agree.
+  ContactCta: 'Lernen wir uns kennen',
+
   // --- Home page ------------------------------------------------------------
   // Hero (src/components/sections/Hero.tsx). The <u> marks are the hand-drawn
   // underline the design puts under the two nouns, so they travel with the
@@ -206,6 +218,11 @@ export const messagesSl: Partial<Messages> = {
   NavSearch: 'Iskanje',
   LanguageSwitcherLabel: 'Jezik',
 
+  EyebrowHealthy: 'Zdravo',
+  EyebrowSimple: 'Preprosto',
+  EyebrowHonest: 'Iskreno',
+  ContactCta: 'Spoznajva se',
+
   HeroTitle:
     'Tvoje <u>življenje</u>. <br/> Tvoja <u>prehrana</u>. <br/> Popolnoma usklajena.',
   HeroLead:
@@ -325,6 +342,11 @@ export const messagesIt: Partial<Messages> = {
   NavSearch: 'Cerca',
   LanguageSwitcherLabel: 'Lingua',
 
+  EyebrowHealthy: 'Sano',
+  EyebrowSimple: 'Semplice',
+  EyebrowHonest: 'Onesto',
+  ContactCta: 'Conosciamoci',
+
   HeroTitle:
     'La tua <u>vita</u>. <br/> La tua <u>alimentazione</u>. <br/> In perfetto equilibrio.',
   HeroLead:
@@ -438,6 +460,11 @@ export const messagesEn: Partial<Messages> = {
   NavSearch: 'Search',
   LanguageSwitcherLabel: 'Language',
 
+  EyebrowHealthy: 'Healthy',
+  EyebrowSimple: 'Simple',
+  EyebrowHonest: 'Honest',
+  ContactCta: 'Let\u2019s get to know each other',
+
   HeroTitle:
     'Your <u>life</u>. <br/> Your <u>food</u>. <br/> Perfectly matched.',
   HeroLead:
@@ -533,7 +560,10 @@ export const messagesEn: Partial<Messages> = {
 
   NotFoundTitle: 'Page not found',
   NotFoundText: 'This page does not exist.',
-  NotFoundBack: 'Back to the home page'
+  NotFoundBack: 'Back to the home page',
+
+  MapsUnavailable: 'Google Maps is unavailable',
+  MapsEnableCookies: 'Enable analytics cookies'
 };
 
 const catalogues: Record<string, Partial<Messages>> = {

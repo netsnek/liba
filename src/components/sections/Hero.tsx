@@ -14,6 +14,7 @@ import {
   useBreakpointValue,
 } from '@chakra-ui/react';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { useIntl } from 'react-intl';
 
 import { Field, useAuth } from 'jaen';
 import useNavOffset from '../../hooks/use-nav-offset';
@@ -64,6 +65,7 @@ const ScrollArrows: React.FC<ScrollArrowsProps> = ({ isVisible }) => {
 
 const Hero: FC = () => {
   const navOffset = useNavOffset();
+  const intl = useIntl();
 
   const isAuthenticated = useAuth().user !== null;
 
@@ -171,8 +173,20 @@ const Hero: FC = () => {
                 lineHeight="1.5em"
                 letterSpacing="4.2px"
               >
-                Gesund<chakra.span color="brand.500">·</chakra.span>Einfach
-                <chakra.span color="brand.500">·</chakra.span>Ehrlich
+                {intl.formatMessage({
+                  id: 'EyebrowHealthy',
+                  defaultMessage: 'Gesund'
+                })}
+                <chakra.span color="brand.500">·</chakra.span>
+                {intl.formatMessage({
+                  id: 'EyebrowSimple',
+                  defaultMessage: 'Einfach'
+                })}
+                <chakra.span color="brand.500">·</chakra.span>
+                {intl.formatMessage({
+                  id: 'EyebrowHonest',
+                  defaultMessage: 'Ehrlich'
+                })}
               </Heading>
               <Field.Text
                 as={Heading}
@@ -181,7 +195,11 @@ const Hero: FC = () => {
                 fontWeight="900"
                 textAlign="left"
                 name="HeroTitle"
-                defaultValue="Dein <u>Leben</u>. <br/> Deine <u>Ernährung</u>. <br/> Perfekt abgestimmt."
+                defaultValue={intl.formatMessage({
+                  id: 'HeroTitle',
+                  defaultMessage:
+                    'Dein <u>Leben</u>. <br/> Deine <u>Ernährung</u>. <br/> Perfekt abgestimmt.'
+                })}
               />
               <Field.Text
                 as={Text}
@@ -189,7 +207,11 @@ const Hero: FC = () => {
                 opacity={0.5}
                 textAlign="left"
                 name="HeroLead"
-                defaultValue="Werde dir bewusst, wie deine Ernährung Körper und Geist beeinflusst – und erlerne die Kunst, dein Wohlbefinden gezielt zu steuern."
+                defaultValue={intl.formatMessage({
+                  id: 'HeroLead',
+                  defaultMessage:
+                    'Werde dir bewusst, wie deine Ernährung Körper und Geist beeinflusst – und erlerne die Kunst, dein Wohlbefinden gezielt zu steuern.'
+                })}
               />
               <HStack gap={4} mt={4}>
                 <Button
@@ -197,7 +219,10 @@ const Hero: FC = () => {
                   filter="drop-shadow(1px 2px 2px rgb(0 0 0 / 0.1))"
                   onClick={onContactClick}
                 >
-                  Lernen wir uns kennen
+                  {intl.formatMessage({
+                    id: 'ContactCta',
+                    defaultMessage: 'Lernen wir uns kennen'
+                  })}
                 </Button>
                 {/* <Button
                   variant="outline"

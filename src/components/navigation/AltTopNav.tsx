@@ -17,7 +17,10 @@ import {
 // next-themes and owns the provider, so it is jaen's hook, not Chakra's.
 import { useColorModeValue } from 'jaen';
 import { FC, useState, useEffect } from 'react';
+import { useIntl } from 'react-intl';
 import { useContactModal } from '../../services/contact';
+import { useLocalizeHref } from '../../contexts/locale';
+import LanguageSwitcher from '../LanguageSwitcher';
 import { FaTwitter } from '@react-icons/all-files/fa/FaTwitter';
 import { FaGithub } from '@react-icons/all-files/fa/FaGithub';
 import { FaInstagram } from '@react-icons/all-files/fa/FaInstagram';
@@ -40,6 +43,9 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
   hamburgerIconProps = {
     color: 'red.500'
   };
+
+  const intl = useIntl();
+  const localizeHref = useLocalizeHref();
 
   const contactModal = useContactModal();
   const handleOnContactClick = () => {
@@ -146,7 +152,12 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
               color: 'brand.500'
             }}
           >
-            <LinkOverlay href="/docs">Über mich</LinkOverlay>
+            <LinkOverlay href={localizeHref('/docs')}>
+              {intl.formatMessage({
+                id: 'NavAbout',
+                defaultMessage: 'Über mich'
+              })}
+            </LinkOverlay>
           </LinkBox>
           <LinkBox
             gridArea="team"
@@ -166,10 +177,15 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
           >
             <LinkOverlay
               href={
-                path === '/docs/workshops/' ? undefined : '/docs/workshops/'
+                path === localizeHref('/docs/workshops/')
+                  ? undefined
+                  : localizeHref('/docs/workshops/')
               }
             >
-              Kurse & Webinare
+              {intl.formatMessage({
+                id: 'NavCourses',
+                defaultMessage: 'Kurse & Webinare'
+              })}
             </LinkOverlay>
           </LinkBox>
           <LinkBox
@@ -188,7 +204,12 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
               color: 'brand.500'
             }}
           >
-            <LinkOverlay href="/recipes/">Rezepte</LinkOverlay>
+            <LinkOverlay href={localizeHref('/recipes/')}>
+              {intl.formatMessage({
+                id: 'NavRecipes',
+                defaultMessage: 'Rezepte'
+              })}
+            </LinkOverlay>
           </LinkBox>
           <LinkBox
             gridArea="blog"
@@ -206,7 +227,9 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
               color: 'brand.500'
             }}
           >
-            <LinkOverlay href="/docs/">Blog</LinkOverlay>
+            <LinkOverlay href={localizeHref('/docs/')}>
+              {intl.formatMessage({ id: 'NavBlog', defaultMessage: 'Blog' })}
+            </LinkOverlay>
           </LinkBox>
           <Box
             gridArea="offices"
@@ -225,11 +248,16 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
           >
             {/* Office information here */}
             <Text color="white" fontWeight="bold" fontSize="lg" pb="4">
-              Im Herzen von Klagenfurt
+              {intl.formatMessage({
+                id: 'NavOfficeHeading',
+                defaultMessage: 'Im Herzen von Klagenfurt'
+              })}
             </Text>
             {/* <Text color="white" fontSize="md">
                 Hauptquartier
               </Text> */}
+            {/* The two lines below are a postal address and stay verbatim in
+                every locale: a translated address cannot be posted to. */}
             <Text color="gray.400" fontSize="md">
               Sterneckstraße 23/20
             </Text>
@@ -251,7 +279,10 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
           >
             {/* Social media links here */}
             <Text color="white" fontWeight="bold" fontSize="lg">
-              Folge mir auf
+              {intl.formatMessage({
+                id: 'NavFollowMe',
+                defaultMessage: 'Folge mir auf'
+              })}
             </Text>
             <HStack gap="8">
               <LinkBox
@@ -330,7 +361,7 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
             justifyContent="space-between"
           >
             <LinkBox height="100%" flex="2" mr="4" display="flex">
-              <LinkOverlay href="/" color="white">
+              <LinkOverlay href={localizeHref('/')} color="white">
                 <Logo height="100%" />
               </LinkOverlay>
             </LinkBox>
@@ -341,8 +372,8 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
                 filter="drop-shadow(1px 2px 2px rgb(0 0 0 / 0.1))"
                 onClick={() => {
                   // if not on the homepage, redirect to the homepage first
-                  if (path !== '/docs') {
-                    window.location.href = '/docs';
+                  if (path !== localizeHref('/docs')) {
+                    window.location.href = localizeHref('/docs');
                   }
 
                   // const element = document.getElementById('meine_kunden');
@@ -355,15 +386,18 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
                 color="#273E53"
                 display={{ base: 'none', lg: 'block' }}
               >
-                Über mich
+                {intl.formatMessage({
+                  id: 'NavAbout',
+                  defaultMessage: 'Über mich'
+                })}
               </Button>
               <Button
                 variant="ghost"
                 ml={1}
                 filter="drop-shadow(1px 2px 2px rgb(0 0 0 / 0.1))"
                 onClick={() => {
-                  if (path !== '/docs/workshops/') {
-                    window.location.href = '/docs/workshops/';
+                  if (path !== localizeHref('/docs/workshops/')) {
+                    window.location.href = localizeHref('/docs/workshops/');
                   }
                 }}
                 fontSize="sm"
@@ -371,31 +405,37 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
                 color="#273E53"
                 display={{ base: 'none', lg: 'block' }}
               >
-                Kurse & Webinare
+                {intl.formatMessage({
+                  id: 'NavCourses',
+                  defaultMessage: 'Kurse & Webinare'
+                })}
               </Button>
               <Button
                 variant="ghost"
                 ml={1}
                 filter="drop-shadow(1px 2px 2px rgb(0 0 0 / 0.1))"
-                onClick={() => (window.location.href = '/recipes')}
+                onClick={() => (window.location.href = localizeHref('/recipes'))}
                 fontSize="sm"
                 fontWeight="semibold"
                 color="#273E53"
                 display={{ base: 'none', lg: 'block' }}
               >
-                Rezepte
+                {intl.formatMessage({
+                  id: 'NavRecipes',
+                  defaultMessage: 'Rezepte'
+                })}
               </Button>
               <Button
                 variant="ghost"
                 ml={1}
                 filter="drop-shadow(1px 2px 2px rgb(0 0 0 / 0.1))"
-                onClick={() => (window.location.href = '/docs')}
+                onClick={() => (window.location.href = localizeHref('/docs'))}
                 fontSize="sm"
                 fontWeight="semibold"
                 color="#273E53"
                 display={{ base: 'none', lg: 'block' }}
               >
-                Blog
+                {intl.formatMessage({ id: 'NavBlog', defaultMessage: 'Blog' })}
               </Button>
               <SearchMenu
                 display={{ base: 'none', lg: 'block' }}
@@ -420,7 +460,10 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
                 color="white"
                 display={{ base: 'none', lg: 'block' }}
               >
-                Kontakt
+                {intl.formatMessage({
+                  id: 'NavContact',
+                  defaultMessage: 'Kontakt'
+                })}
               </Button>
               {/* <Button
                   ml={4}
@@ -432,6 +475,10 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
                   display={{base: 'none', md: 'block'}}>
                   Login
                 </Button> */}
+              {/* The switcher is the only way to the other three languages, so
+                  it stays visible at every width: below lg it collapses to the
+                  same 40px square the hamburger beside it is. */}
+              <LanguageSwitcher ml={2} />
               <IconButton
                 variant="ghost"
                 display={{ base: 'block', lg: 'none' }}
@@ -477,7 +524,7 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
             justifyContent="space-between"
           >
             <LinkBox height="100%" flex="2" mr="4" display="flex">
-              <LinkOverlay href="/" color="white">
+              <LinkOverlay href={localizeHref('/')} color="white">
                 <Logo height="100%" color="white" />
               </LinkOverlay>
             </LinkBox>
@@ -509,7 +556,10 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
                 color="black"
                 display={{ base: 'none', md: 'block' }}
               >
-                Kontakt
+                {intl.formatMessage({
+                  id: 'NavContact',
+                  defaultMessage: 'Kontakt'
+                })}
               </Button>
               {/* <Button
                   ml={4}
@@ -526,6 +576,15 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
                   display={{base: 'none', md: 'block'}}>
                   Login
                 </Button> */}
+              {/* In the opened menu the neighbouring controls put on a white
+                  face against the dark panel, so the switcher does the same
+                  instead of being the only brand-coloured element left. */}
+              <LanguageSwitcher
+                ml={2}
+                bg="white"
+                color="black"
+                _hover={{ bg: 'brand.500', color: 'white' }}
+              />
               <IconButton
                 variant="ghost"
                 display={{ base: 'block', lg: 'none' }}

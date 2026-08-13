@@ -12,9 +12,11 @@ import {
   Button,
 } from '@chakra-ui/react';
 import { Field, Head } from 'jaen'
+import { useIntl } from 'react-intl';
 import { useContactModal } from '../../services/contact';
 
 const Sweets = () => {
+  const intl = useIntl();
   const contactModal = useContactModal()
 
   const onContactClick = () => {
@@ -62,7 +64,11 @@ const Sweets = () => {
           //fontWeight="bold"
           textAlign="left"
           name="SweetsSectionHeading2"
-          defaultValue="Du liebst Süßigkeiten, genießt gelegentlich frittierte Speisen und findest es schwer, auf etwas zu verzichten?"
+          defaultValue={intl.formatMessage({
+            id: 'SweetsSectionHeading2',
+            defaultMessage:
+              'Du liebst Süßigkeiten, genießt gelegentlich frittierte Speisen und findest es schwer, auf etwas zu verzichten?'
+          })}
         />
         <Field.Text
           //mt={{ base: '20 !important', md: '0' }}
@@ -73,18 +79,19 @@ const Sweets = () => {
           //fontWeight="bold"
           textAlign="left"
           name="SweetsSectionSubheading1"
-          defaultValue="
-          <b>Deine Ernährung sollte deine Vorlieben berücksichtigen.</b>
-<br/><br/>
-Auch die Bedürfnisse deiner Partnerin, deines Partners oder deiner Kinder sind wichtig für deine Ernährungsplanung.
-<br/><br/>
-Ob du beruflich oft unterwegs bist und häufig außer Haus isst oder es vorziehst, selbst zu kochen und deine Mahlzeiten daheim zuzubereiten – wir gestalten einen Ernährungsplan, der zu deinem Lebensstil passt.
-          "
+          defaultValue={intl.formatMessage({
+            id: 'SweetsSectionSubheading1',
+            defaultMessage:
+              '<b>Deine Ernährung sollte deine Vorlieben berücksichtigen.</b>\n<br/><br/>\nAuch die Bedürfnisse deiner Partnerin, deines Partners oder deiner Kinder sind wichtig für deine Ernährungsplanung.\n<br/><br/>\nOb du beruflich oft unterwegs bist und häufig außer Haus isst oder es vorziehst, selbst zu kochen und deine Mahlzeiten daheim zuzubereiten – wir gestalten einen Ernährungsplan, der zu deinem Lebensstil passt.'
+          })}
         />
         <Button
           onClick={onContactClick}
         >
-          Lernen wir uns kennen
+          {intl.formatMessage({
+            id: 'SweetsSectionButton',
+            defaultMessage: 'Lernen wir uns kennen'
+          })}
         </Button>
       </Container>
       <Image

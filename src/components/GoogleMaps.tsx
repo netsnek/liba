@@ -1,15 +1,17 @@
 import { Alert, Box, BoxProps, Center, Heading, Link, Spinner, Text, chakra } from '@chakra-ui/react';
   import {useCookieConsentContext} from 'jaen'
   import {useEffect, useState} from 'react'
+  import {useIntl} from 'react-intl'
   // import {useCookieConsent} from '@jaenjs/jaen'
-  
+
   export interface GoogleMapsProps extends BoxProps {
     src: string
   }
   
   export const GoogleMaps = ({src, ...props}: GoogleMapsProps) => {
     const [isMounted, setIsMounted] = useState(false)
-  
+
+    const intl = useIntl()
     const cc = useCookieConsentContext()
   
     useEffect(() => {
@@ -54,9 +56,14 @@ import { Alert, Box, BoxProps, Center, Heading, Link, Spinner, Text, chakra } fr
           textAlign="center">
           <Spinner />
           <Alert.Title mt={4} mb={1} fontSize="lg">
-            Google Maps is nicht verfügbar
+            {intl.formatMessage({
+              id: 'MapsUnavailable',
+              defaultMessage: 'Google Maps ist nicht verfügbar'
+            })}
           </Alert.Title>
           <Alert.Description maxWidth="sm">
+            {/* The sentence below has no key in src/locales/messages.ts and so
+                stays German in every locale. Reported rather than invented. */}
             Bitte aktivieren Sie Cookies, um Google Maps anzuzeigen.{' '}
             {/* variant="link" named a Button variant, not a Link one, so v2
                 matched nothing and drew the bare link. v3's default `plain` is
@@ -68,7 +75,10 @@ import { Alert, Box, BoxProps, Center, Heading, Link, Spinner, Text, chakra } fr
                 an action, it does not navigate. The link recipe still paints
                 it, so nothing changes visually. */}
             <Link as="button" type="button" onClick={handleAccept}>
-              Analyse Cookies aktivieren
+              {intl.formatMessage({
+                id: 'MapsEnableCookies',
+                defaultMessage: 'Analyse Cookies aktivieren'
+              })}
             </Link>
           </Alert.Description>
         </Alert.Root>

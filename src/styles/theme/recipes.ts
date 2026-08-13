@@ -17,8 +17,7 @@
  * outline-hover-filled, pq-outline, pq-solid, pq-ghost, filledGreen,
  * filledYellow and filledRed. The three `pq-*` button variants died with the
  * PhotonQ marketing sections this fork never rendered; the `pq-*` SEMANTIC
- * TOKENS stay, because TopNav, the footer and the qasm playground still read
- * them.
+ * TOKENS stay, because the top nav and the footer still read them.
  *
  * Token paths are untouched. v3 resolves tokens by path, so every
  * `components.button.solid.bgColor` string here means the same thing it did.
@@ -321,6 +320,17 @@ export const linkRecipe = defineRecipe({
         opacity: 0.6,
         _hover: { opacity: 1 },
         transition: 'opacity 0.2s ease-in-out'
+      },
+      // The docs page's bottom-right link list. It survives the pruning because
+      // it is selected through a props object rather than as a literal
+      // `variant="…"` (src/pages/docs.tsx passes it to <Links props={{…}}/>),
+      // which is exactly the case a grep for variant strings misses.
+      'right-bottom-nav': {
+        display: 'block',
+        width: '100%',
+        opacity: 0.7,
+        _hover: { opacity: 1 },
+        transition: 'opacity 0.1s ease-in-out'
       }
     }
   }

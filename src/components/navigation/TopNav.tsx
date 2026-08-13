@@ -18,7 +18,9 @@ import {
 import { useLocation } from '@reach/router';
 import { Link } from 'gatsby-plugin-jaen';
 import { FC, useEffect, useMemo, useState } from 'react';
+import { useLocalizeHref } from '../../contexts/locale';
 import Logo from '../../gatsby-plugin-jaen/components/Logo';
+import LanguageSwitcher from '../LanguageSwitcher';
 import useWindowSize from '../../hooks/use-current-window-size';
 import useScrollPosition from '../../hooks/use-scroll-position';
 import HamburgerMenuIcon from '../HamburgerMenuIcon';
@@ -62,22 +64,27 @@ const TopNav: FC<ITopNavProps> = ({ path, children }) => {
 
   const location = useLocation();
   const windowSize = useWindowSize();
+  const localizeHref = useLocalizeHref();
 
+  // The link names here are the site's English scaffolding, not the German
+  // chrome the visitor sees: this bar is the docs-shell nav and the site
+  // mounts AltTopNav instead. messages.ts carries no key for them, so they
+  // stay as they are; only their hrefs follow the locale.
   const links: { left: TTopNavLinkData[]; right: TTopNavLinkData[] } = {
     left: [
       {
         name: 'Home',
-        href: '/',
+        href: localizeHref('/'),
         matchMethod: 'exact'
       },
       {
         name: 'Documentation',
-        href: '/docs/',
+        href: localizeHref('/docs/'),
         matchMethod: 'includes'
       },
       {
         name: 'Blog',
-        href: '/experiments/',
+        href: localizeHref('/experiments/'),
         matchMethod: 'includes'
       }
     ],
@@ -90,7 +97,7 @@ const TopNav: FC<ITopNavProps> = ({ path, children }) => {
       {
         name: 'Sign Up',
         matchMethod: 'exact',
-        href: '/signup',
+        href: localizeHref('/signup'),
         style: {
           border: '1px solid',
           borderColor: 'topNav.input.borderColor',
@@ -241,7 +248,7 @@ const TopNav: FC<ITopNavProps> = ({ path, children }) => {
           <Flex w="full" maxW="7xl">
             <Link
               h="60px"
-              to="/"
+              to={localizeHref('/')}
               w="150px"
               _hover={{
                 transform: 'scale(1.1)'
@@ -316,6 +323,7 @@ const TopNav: FC<ITopNavProps> = ({ path, children }) => {
                     color: 'topNav.links.active.color'
                   }}
                 />
+                <LanguageSwitcher />
               </HStack>
             </Center>
           </Flex>

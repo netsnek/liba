@@ -10,8 +10,11 @@ import {
   Center,
 } from '@chakra-ui/react';
 import { Field } from 'jaen'
+import { useIntl } from 'react-intl';
 
 const Special = () => {
+  const intl = useIntl();
+
   return (
     <Container
       as="section"
@@ -35,7 +38,10 @@ const Special = () => {
         //letterSpacing="4.2px"
         textAlign="center"
         name="SpecialSectionHeading1"
-        defaultValue="Jeder Mensch ist einzigartig."
+        defaultValue={intl.formatMessage({
+          id: 'SpecialSectionHeading1',
+          defaultMessage: 'Jeder Mensch ist einzigartig.'
+        })}
       />
       {/* <Field.Text
         //mt={{ base: '20 !important', md: '0' }}
@@ -91,7 +97,11 @@ const Special = () => {
         //fontWeight="bold"
         textAlign="center"
         name="SpecialSectionHeading2"
-        defaultValue="Auf dich angepasste Ernährung verleiht dir mehr Energie und Konzentration für den Alltag und schafft so zusätzlichen Freiraum für dich und deine Liebsten."
+        defaultValue={intl.formatMessage({
+          id: 'SpecialSectionHeading2',
+          defaultMessage:
+            'Auf dich angepasste Ernährung verleiht dir mehr Energie und Konzentration für den Alltag und schafft so zusätzlichen Freiraum für dich und deine Liebsten.'
+        })}
       />
     </Container>
   )

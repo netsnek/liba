@@ -1,7 +1,10 @@
 import { Image, Box, Container, Heading, Text, GridItem, Grid } from '@chakra-ui/react';
 import { Field } from 'jaen'
+import { useIntl } from 'react-intl';
 
 const Mushroom = () => {
+  const intl = useIntl();
+
   return (
     <Container
       as="section"
@@ -33,7 +36,10 @@ const Mushroom = () => {
         //letterSpacing="4.2px"
         textAlign="center"
         name="MushroomSectionHeading1"
-        defaultValue="Gesund muss nicht kompliziert sein."
+        defaultValue={intl.formatMessage({
+          id: 'MushroomSectionHeading1',
+          defaultMessage: 'Gesund muss nicht kompliziert sein.'
+        })}
       />
       <Field.Text
         //mt={{ base: '20 !important', md: '0' }}
@@ -45,7 +51,11 @@ const Mushroom = () => {
         textAlign="center"
         name="MushroomSectionSubheading1"
         //defaultValue="“Indem ich erkenne, wie meine Ernährung meinen Körper beeinflusst, wächst meine Bereitschaft, positive Veränderungen vorzunehmen.”"
-        defaultValue="“Gesunde ausgewogene Ernährung ist der einfachste und günstigste Weg deine Gesundheit und deine Lebensqualität signifikant zu verbessern.”"
+        defaultValue={intl.formatMessage({
+          id: 'MushroomSectionSubheading1',
+          defaultMessage:
+            '“Gesunde ausgewogene Ernährung ist der einfachste und günstigste Weg deine Gesundheit und deine Lebensqualität signifikant zu verbessern.”'
+        })}
       />
       {/* <Field.Text
         //mt={{ base: '20 !important', md: '0' }}

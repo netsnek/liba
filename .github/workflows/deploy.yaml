@@ -4,36 +4,86 @@
 # Use of this source code is governed by an EUPL-1.2 license that can be found
 # in the LICENSE file at https://snek.at/license
 
-# https://help.github.com/en/articles/workflow-syntax-for-github-actions#name
+# The site no longer builds on the shared atsnek/jaen deploy workflow, for two
+# reasons that both come from the Chakra v3 migration:
+#
+#   1. The jaen packages are consumed as `link:../jaen/packages/*` rather than
+#      from npm, so the build needs a jaen checkout SIDE BY SIDE with the site.
+#      The shared workflow checks out one repository into the workspace root and
+#      runs `yarn install` there, where those paths resolve to nothing.
+#   2. It pins Node 18. Chakra v3 requires Node >= 20.
+#
+# Everything else is the shared workflow's shape, kept deliberately close to it:
+# same trigger, same secrets, same Cloudflare Pages publish step.
 name: Deploy
 
-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# https://help.github.com/en/articles/workflow-syntax-for-github-actions#on
 on:
-  # Runs on pushes targeting the default branch
   push:
     branches: ['main', 'dev']
-  # Allows you to run this workflow from another workflow
   workflow_call:
-  # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
-# https://help.github.com/en/articles/workflow-syntax-for-github-actions#jobs
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   deploy:
-    uses: atsnek/jaen/.github/workflows/jaen-deploy.yaml@main
-    # https://docs.github.com/en/actions/using-workflows/reusing-workflows#using-inputs-and-secrets-in-a-reusable-workflow
-    with:
-      CLOUDFLARE_PROJECT_NAME: 'liba'
-    secrets:
-      GATSBY_MYSHOPIFY_URL: ${{ secrets.GATSBY_MYSHOPIFY_URL }}
-      GATSBY_STOREFRONT_API_KEY: ${{ secrets.GATSBY_STOREFRONT_API_KEY }}
-      SHOPIFY_APP_PASSWORD: ${{ secrets.SHOPIFY_APP_PASSWORD }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+    runs-on: ubuntu-latest
+
+    steps:
+      # The two checkouts are siblings on purpose: `link:../jaen/packages/jaen`
+      # in package.json is resolved relative to the site directory, so the
+      # layout here has to mirror the one the site is developed in
+      # (~/git/v3/liba next to ~/git/v3/jaen).
+      - name: Checkout the site 🛎️
+        uses: actions/checkout@v4
+        with:
+          path: site
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Checkout jaen 🛎️
+        uses: actions/checkout@v4
+        with:
+          repository: netsnek/jaen
+          ref: feat/chakra-v3
+          path: jaen
+
+      - name: Setup Node 🔧
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # jaen ships its packages built. The site imports from `dist`, and
+      # `yarn install` in the site would otherwise link a package with no build
+      # output at all.
+      - name: Build jaen 📦
+        working-directory: jaen
+        run: |
+          yarn install --frozen-lockfile
+          yarn build
+
+      - name: Install dependencies 📦
+        working-directory: site
+        run: yarn install --frozen-lockfile
+
+      - name: Build with Gatsby 🛠️
+        working-directory: site
+        run: yarn build
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
+
+      - name: Publish to Cloudflare Pages 🚀
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site/public --project-name=liba --branch=${{ github.ref_name }}

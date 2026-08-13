@@ -21,13 +21,23 @@ import { FaGithub } from '@react-icons/all-files/fa/FaGithub';
 import { FaInstagram } from '@react-icons/all-files/fa/FaInstagram';
 import { FaFacebook } from '@react-icons/all-files/fa/FaFacebook';
 import Logo from '../../gatsby-plugin-jaen/components/Logo';
+import { useLocalizeHref } from '../../contexts/locale';
 
 const year = new Date().getFullYear();
 
 /**
  * Footer component.
+ *
+ * The fallback footer of AppLayout. Layout.tsx passes sections/Footer for
+ * every page, so this one is what renders if that prop ever goes missing.
  */
 const Footer: FC = () => {
+  const localizeHref = useLocalizeHref();
+
+  // Labels stay German: none of them has a key in src/locales/messages.ts.
+  // The one site-internal href goes through localizeHref so the list is
+  // locale-correct if the column below is ever uncommented; the rest point at
+  // other sites and are left alone.
   const links = [
     [
       {
@@ -52,7 +62,7 @@ const Footer: FC = () => {
       },
       {
         label: 'Impressum',
-        href: '/impressum'
+        href: localizeHref('/impressum')
       }
     ],
     [
@@ -257,6 +267,10 @@ const Footer: FC = () => {
               </LinkBox> */}
             </LinkBox></HStack>
           <Separator mt={0} opacity={0.2} border="1px" />
+          {/* Left German: this line reads differently from the FooterBottomText
+              value in src/locales/messages.ts, which carries the copyright of
+              sections/Footer. Keying it to that one would silently rewrite the
+              German text, and there is no key of its own. Reported. */}
           <Field.Text
             name="FooterBottomText"
             defaultValue="Copyright © 2023 Florian H. Kleber, Florian Herbert Kleber IT. All rights reserved."

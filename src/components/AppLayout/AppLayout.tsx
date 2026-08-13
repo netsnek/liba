@@ -7,11 +7,11 @@ import { useAuth, useCMSManagementContext } from 'jaen';
 import { useLocation } from '@reach/router';
 import { MenuStructureContext } from '../../contexts/menu-structure';
 import { createPageTree } from '../../utils/navigation';
-import CommunityLayout from './CommunityLayout';
 import DocsLayout from './DocsLayout';
 import Footer from './Footer';
 import { GridPattern } from '../GridPattern';
-import PostLayout from './PostLayout';
+import { usePageLocale } from '../../contexts/locale';
+import { stripLocalePrefix } from '../../utils/navigation';
 
 interface AppLayoutProps {
   children?: React.ReactNode;
@@ -39,23 +39,21 @@ const AppLayout: FC<AppLayoutProps> = ({ children, isDocs, path, footer }) => {
 
   const FooterComp = footer ?? Footer;
 
+  // Every path this component branches on arrives with the locale prefix
+  // already on it (`/sl/`, `/it/docs/…`), while the branches are written
+  // against the canonical shape. Without stripping it first, the home page of
+  // every locale but German takes the subpage layout: no pulled-up footer, and
+  // no drawn background.
+  const { prefix } = usePageLocale();
+  const canonicalPath = stripLocalePrefix(path, prefix);
+  const isHome = canonicalPath === '/';
+
   let childrenElmnt: ReactNode = null;
 
-  const isCommunity = ['/experiments', '/experiments/'].includes(path);
-
-  if (isDocs || isCommunity) {
-    childrenElmnt = (
-      <DocsLayout path={path} isCommunity={isCommunity}>
-        {children}
-      </DocsLayout>
-    );
-  } else if (
-    (path.startsWith('/experiments') &&
-      path !== '/experiments/' &&
-      path !== '/experiments') ||
-    path.startsWith('/new/experiment')
-  ) {
-    childrenElmnt = <PostLayout>{children}</PostLayout>;
+  // The community and post layouts went with the /experiments routes; the
+  // docs shell is the only alternative layout the site still has.
+  if (isDocs) {
+    childrenElmnt = <DocsLayout path={path}>{children}</DocsLayout>;
   } else {
     childrenElmnt = children;
   }
@@ -87,12 +85,15 @@ const AppLayout: FC<AppLayoutProps> = ({ children, isDocs, path, footer }) => {
               yOffset={-96}
               interactive
             />} */}
-          {!isAuthenticated && path !== "/" && <AltTopNav path={path} />}
-          {!isAuthenticated && path === "/" && <AltTopNav path={path} />}
+          {/* Was two lines testing `path !== "/"` and `path === "/"` and
+              rendering the same element from both, i.e. always. Collapsed, and
+              with it the last raw path comparison that a locale prefix would
+              have broken. */}
+          {!isAuthenticated && <AltTopNav path={path} />}
           {childrenElmnt}
         </Box>
       </MenuStructureContext.Provider>
-      <FooterComp pullUp={path === '/'} />
+      <FooterComp pullUp={isHome} />
     </>
   );
 };

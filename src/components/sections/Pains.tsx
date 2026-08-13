@@ -12,9 +12,11 @@ import {
   Flex,
 } from '@chakra-ui/react';
 import { Field, Head } from 'jaen'
+import { useIntl } from 'react-intl';
 import { useContactModal } from '../../services/contact';
 
 const Pains = () => {
+  const intl = useIntl();
   const contactModal = useContactModal()
 
   const onContactClick = () => {
@@ -60,12 +62,11 @@ const Pains = () => {
           borderLeft={"4px solid"}
           borderColor={"brand.500"}
           pl={8}
-          defaultValue="
-Fühlst du dich im Alltag <i>energielos</i>?<br/>
-Strebst du danach, endlich <i>konzentrierter</i> arbeiten zu können?<br/>
-Fühlst du dich abends regelmäßig <i>erschöpft und ausgebrannt</i>?<br/>
-Möchtest du deine Zeit <i>aktiver und erfüllter</i> nutzen können?<br/>
-          "
+          defaultValue={intl.formatMessage({
+            id: 'PainsSectionHeading1',
+            defaultMessage:
+              'Fühlst du dich im Alltag <i>energielos</i>?<br/>\nStrebst du danach, endlich <i>konzentrierter</i> arbeiten zu können?<br/>\nFühlst du dich abends regelmäßig <i>erschöpft und ausgebrannt</i>?<br/>\nMöchtest du deine Zeit <i>aktiver und erfüllter</i> nutzen können?<br/>'
+          })}
         />
         <Field.Text
           //mt={{ base: '20 !important', md: '0' }}
@@ -76,7 +77,11 @@ Möchtest du deine Zeit <i>aktiver und erfüllter</i> nutzen können?<br/>
           //fontWeight="bold"
           textAlign="left"
           name="PainsSectionHeading2"
-          defaultValue="Wenn du dich in den Punkten wiederfindest, stehen die Chancen gut, dass du von einem unverbindlichen Kennenlernen profitieren wirst."
+          defaultValue={intl.formatMessage({
+            id: 'PainsSectionHeading2',
+            defaultMessage:
+              'Wenn du dich in den Punkten wiederfindest, stehen die Chancen gut, dass du von einem unverbindlichen Kennenlernen profitieren wirst.'
+          })}
         />
         <Field.Text
           //mt={{ base: '20 !important', md: '0' }}
@@ -87,9 +92,11 @@ Möchtest du deine Zeit <i>aktiver und erfüllter</i> nutzen können?<br/>
           //fontWeight="bold"
           textAlign="left"
           name="PainsSectionSubheading1"
-          defaultValue="
-          Mein Ziel ist es, dass du nicht nur deine eigenen Ziele übertriffst, sondern auch außerhalb der Arbeit aktiv und erfüllt leben kannst. Jeder Tag bietet dir 24 Stunden. Wenn du gesunde 8 Stunden schläfst, bleiben dir noch 16 wertvolle Stunden – und jede einzelne davon sollte lebenswert sein.
-          "
+          defaultValue={intl.formatMessage({
+            id: 'PainsSectionSubheading1',
+            defaultMessage:
+              'Mein Ziel ist es, dass du nicht nur deine eigenen Ziele übertriffst, sondern auch außerhalb der Arbeit aktiv und erfüllt leben kannst. Jeder Tag bietet dir 24 Stunden. Wenn du gesunde 8 Stunden schläfst, bleiben dir noch 16 wertvolle Stunden – und jede einzelne davon sollte lebenswert sein.'
+          })}
         />
         <Flex
           alignItems="center"
@@ -99,7 +106,10 @@ Möchtest du deine Zeit <i>aktiver und erfüllter</i> nutzen können?<br/>
             mr={{ base: '0', lg: '8' }}
             onClick={onContactClick}
           >
-            Lernen wir uns kennen
+            {intl.formatMessage({
+              id: 'ContactCta',
+              defaultMessage: 'Lernen wir uns kennen'
+            })}
           </Button>
           <Field.Text
             mb={{ base: '2', md: '0' }}
@@ -110,10 +120,17 @@ Möchtest du deine Zeit <i>aktiver und erfüllter</i> nutzen können?<br/>
             lineHeight={1}
             //fontWeight="bold"
             textAlign="left"
+            /* The name repeats the field above it, so the two share one CMS
+               value — a pre-existing bug, and renaming the field now would
+               orphan whatever has already been published under this name. The
+               catalogue key is its own, because the two defaults are two
+               different sentences and each locale needs both. */
             name="PainsSectionSubheading1"
-            defaultValue="<u>Kostenlos und unverbindlich.<br/>
-            Eine Stunde nur für dich.</u>
-          "
+            defaultValue={intl.formatMessage({
+              id: 'PainsSectionFreeCall',
+              defaultMessage:
+                '<u>Kostenlos und unverbindlich.<br/> Eine Stunde nur für dich.</u>'
+            })}
           />
         </Flex>
       </Container>

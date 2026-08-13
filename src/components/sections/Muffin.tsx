@@ -1,7 +1,10 @@
 import { Image, Box, Container, Heading, Text, GridItem, Grid } from '@chakra-ui/react';
   import { Field } from 'jaen'
-  
+  import { useIntl } from 'react-intl';
+
   const Muffin = () => {
+    const intl = useIntl();
+
     return (
       <Container
         as="section"
@@ -32,7 +35,11 @@ import { Image, Box, Container, Heading, Text, GridItem, Grid } from '@chakra-ui
           //letterSpacing="4.2px"
           textAlign="center"
           name="MuffinSectionHeading1"
-          defaultValue="Gesunde Ernährung lässt sich nur nachhaltig beibehalten, wenn du dich damit wohl fühlst."
+          defaultValue={intl.formatMessage({
+            id: 'MuffinSectionHeading1',
+            defaultMessage:
+              'Gesunde Ernährung lässt sich nur nachhaltig beibehalten, wenn du dich damit wohl fühlst.'
+          })}
         />
       </Container>
     )

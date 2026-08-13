@@ -1,10 +1,12 @@
-import { Box, Collapsible, Flex, Spacer } from '@chakra-ui/react';
+import { Box, Collapsible, Flex, HStack, Spacer } from '@chakra-ui/react';
 import { Global } from '@emotion/react';
 import { useLocation } from '@reach/router';
 import { FaLink } from '@react-icons/all-files/fa/FaLink';
 import { FC } from 'react';
+import { useLocalizeHref } from '../../contexts/locale';
 import { useMenuStructureContext } from '../../contexts/menu-structure';
 import useNavOffset from '../../hooks/use-nav-offset';
+import LanguageSwitcher from '../LanguageSwitcher';
 import TbUsers from '../icons/tabler/TbUsers';
 import SearchMenu from '../search-menu';
 import NavbarControls from './NavbarControls';
@@ -28,6 +30,7 @@ const MobileNavDrawer: FC<MobileNavDrawerProps> = ({
   const { menuStructure } = useMenuStructureContext();
   const navOffset = useNavOffset();
   const { pathname } = useLocation();
+  const localizeHref = useLocalizeHref();
 
   return (
     <>
@@ -50,7 +53,12 @@ const MobileNavDrawer: FC<MobileNavDrawerProps> = ({
               px={9}
               overflowY="scroll"
             >
-              <SearchMenu />
+              {/* The drawer is the whole navigation on a phone, so the
+                  switcher sits in it beside the search field. */}
+              <HStack alignItems="center" gap={2}>
+                <SearchMenu />
+                <LanguageSwitcher />
+              </HStack>
               <Box mt={5}>
                 <PageDirectory
                   isMobile
@@ -58,13 +66,18 @@ const MobileNavDrawer: FC<MobileNavDrawerProps> = ({
                   data={menuStructure}
                   baseMenuItems={[
                     {
+                      // These two sections are leftovers of the upstream docs
+                      // shell and carry no key in messages.ts, so their labels
+                      // stay as they are; the paths follow the locale.
                       name: 'Community Research',
                       icon: <TbUsers />,
                       items: [
                         {
                           name: 'Experiments',
-                          href: '/experiments',
-                          isActive: pathname?.startsWith('/experiments')
+                          href: localizeHref('/experiments'),
+                          isActive: pathname?.startsWith(
+                            localizeHref('/experiments')
+                          )
                         }
                       ]
                     },
@@ -74,7 +87,7 @@ const MobileNavDrawer: FC<MobileNavDrawerProps> = ({
                       items: [
                         {
                           name: 'PhotonQ',
-                          href: '/'
+                          href: localizeHref('/')
                         }
                       ]
                     }

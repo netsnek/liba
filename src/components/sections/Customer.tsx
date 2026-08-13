@@ -1,8 +1,11 @@
 import { Grid, GridItem, Heading, Text, Button, chakra, Container } from '@chakra-ui/react';
+import { useIntl } from 'react-intl';
+
 import { useContactModal } from '../../services/contact';
 import { Field } from 'jaen';
 
 const Customer = () => {
+  const intl = useIntl();
   const contactModal = useContactModal()
 
   const onContactClick = () => {
@@ -66,7 +69,10 @@ const Customer = () => {
           mt={4}
           fontWeight="500"
           name="customertopheading1"
-          defaultValue="Meine Kunden"
+          defaultValue={intl.formatMessage({
+            id: 'customertopheading1',
+            defaultMessage: 'Meine Kunden'
+          })}
         />
           {/* <Heading as="h2" size="xl" mt={4} fontWeight="500">
             Meine Kunden
@@ -81,14 +87,22 @@ const Customer = () => {
             as={Heading}
             color="brand.900"
             size="md"
-            defaultValue={'Du bist Unternehmer und möchtest den ganzen Tag über konzentriert Entscheidungen treffen?'}
+            defaultValue={intl.formatMessage({
+              id: 'customerheading1',
+              defaultMessage:
+                'Du bist Unternehmer und möchtest den ganzen Tag über konzentriert Entscheidungen treffen?'
+            })}
           />
         </GridItem>
         <GridItem area="text1" mb={4}>
           <Field.Text
             name="customertext1"
             // color="gray.800"
-            defaultValue={'Wir lernen gemeinsam kennen, wie dein Körper auf unterschiedliche Lebensmittel reagiert. Auf was solltest du beim schnellen Mittagessen achten? Welche Essgewohnheiten bringen dir Energie, welche mindern sie? Mit welchen Lebensmitteln gelingt eine gesunde, selbstgekochte Mahlzeit, wenns nur 10 Minuten dauern darf?'}
+            defaultValue={intl.formatMessage({
+              id: 'customertext1',
+              defaultMessage:
+                'Wir lernen gemeinsam kennen, wie dein Körper auf unterschiedliche Lebensmittel reagiert. Auf was solltest du beim schnellen Mittagessen achten? Welche Essgewohnheiten bringen dir Energie, welche mindern sie? Mit welchen Lebensmitteln gelingt eine gesunde, selbstgekochte Mahlzeit, wenns nur 10 Minuten dauern darf?'
+            })}
           />
         </GridItem>
 
@@ -99,14 +113,22 @@ const Customer = () => {
             as={Heading}
             color="brand.900"
             size="md"
-            defaultValue={'Du bist Mutter/Vater und möchtest mehr Zeit für deine Familie schaffen?'}
+            defaultValue={intl.formatMessage({
+              id: 'customerheading2',
+              defaultMessage:
+                'Du bist Mutter/Vater und möchtest mehr Zeit für deine Familie schaffen?'
+            })}
           />
         </GridItem>
         <GridItem area="text2" mb={4}>
           <Field.Text
             name="customertext2"
             // color="gray.800"
-            defaultValue={'Wichtig ist, dass jeder gerne bei der Ernährungsweise mitmacht und dass das Kochen keine Stunden benötigt. Wie kann man sich ausführlich belohnen, ohne gesunde Routinen zu brechen? Ziel ist es, dass ihr auch abends noch Energie für Aktivitäten oder für gemeinsame Hausaufgaben habt.'}
+            defaultValue={intl.formatMessage({
+              id: 'customertext2',
+              defaultMessage:
+                'Wichtig ist, dass jeder gerne bei der Ernährungsweise mitmacht und dass das Kochen keine Stunden benötigt. Wie kann man sich ausführlich belohnen, ohne gesunde Routinen zu brechen? Ziel ist es, dass ihr auch abends noch Energie für Aktivitäten oder für gemeinsame Hausaufgaben habt.'
+            })}
           />
         </GridItem>
 
@@ -117,14 +139,22 @@ const Customer = () => {
             as={Heading}
             color="brand.900"
             size="md"
-            defaultValue={'Du arbeitest körperlich und hast am Abend keine Energie mehr für deine persönlichen Bedürfnisse?'}
+            defaultValue={intl.formatMessage({
+              id: 'customerheading3',
+              defaultMessage:
+                'Du arbeitest körperlich und hast am Abend keine Energie mehr für deine persönlichen Bedürfnisse?'
+            })}
           />
         </GridItem>
         <GridItem area="text3" mb={4}>
           <Field.Text
             name="customertext3"
             // color="gray.800"
-            defaultValue={'Von was profitiert dein Körper? Woher nimmt dein Körper die Energie? Wir finden heraus, welche Speisen nicht nur ausreichend Energie für den Alltag bringen, sondern auch deine Gesundheit nachhaltig verbessern.'}
+            defaultValue={intl.formatMessage({
+              id: 'customertext3',
+              defaultMessage:
+                'Von was profitiert dein Körper? Woher nimmt dein Körper die Energie? Wir finden heraus, welche Speisen nicht nur ausreichend Energie für den Alltag bringen, sondern auch deine Gesundheit nachhaltig verbessern.'
+            })}
           />
         </GridItem>
 
@@ -133,13 +163,22 @@ const Customer = () => {
         <Field.Text
             name="customerbottomtext"
             // color="gray.800"
-            defaultValue={'Jeder Mensch profitiert von mehr Energie und klareren Gedanken. Wir erhöhen deine Lebensqualität, indem du deinen Körper besser zu verstehen lernst.'}
+            defaultValue={intl.formatMessage({
+              id: 'customerbottomtext',
+              defaultMessage:
+                'Jeder Mensch profitiert von mehr Energie und klareren Gedanken. Wir erhöhen deine Lebensqualität, indem du deinen Körper besser zu verstehen lernst.'
+            })}
           />
         </GridItem>
 
         {/* Bottom Button */}
         <GridItem colSpan={{ base: 1, md: 2, lg: 3 }} textAlign="center" area="bottom-button" mb={4}>
-          <Button colorPalette="brand" onClick={onContactClick}>Finden wir heraus, wie du von mir profitierst</Button>
+          <Button colorPalette="brand" onClick={onContactClick}>
+            {intl.formatMessage({
+              id: 'CustomerButton',
+              defaultMessage: 'Finden wir heraus, wie du von mir profitierst'
+            })}
+          </Button>
         </GridItem>
       </Grid>
     </Container>

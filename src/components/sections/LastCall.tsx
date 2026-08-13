@@ -12,9 +12,11 @@ import {
   Button,
 } from '@chakra-ui/react';
 import { Field, Head } from 'jaen'
+import { useIntl } from 'react-intl';
 import { useContactModal } from '../../services/contact';
 
 const LastCall = () => {
+  const intl = useIntl();
   const contactModal = useContactModal()
 
   const onContactClick = () => {
@@ -48,7 +50,10 @@ const LastCall = () => {
           //fontWeight="bold"
           textAlign="left"
           name="LastCallSectionHeading2"
-          defaultValue="Noch Fragen?"
+          defaultValue={intl.formatMessage({
+            id: 'LastCallSectionHeading2',
+            defaultMessage: 'Noch Fragen?'
+          })}
         />
         <Field.Text
           //mt={{ base: '20 !important', md: '0' }}
@@ -59,21 +64,29 @@ const LastCall = () => {
           //fontWeight="bold"
           textAlign="left"
           name="LastCallSectionSubheading1"
-          defaultValue="
-          Ganz normal. Ein halbstündiges Gespräch reicht, damit wir uns gegenseitig kennenlernen und feststellen können, ob wir gut zusammenarbeiten würden.
-          "
+          defaultValue={intl.formatMessage({
+            id: 'LastCallSectionSubheading1',
+            defaultMessage:
+              'Ganz normal. Ein halbstündiges Gespräch reicht, damit wir uns gegenseitig kennenlernen und feststellen können, ob wir gut zusammenarbeiten würden.'
+          })}
         />
         <Button
           onClick={onContactClick}
         >
-          Lernen wir uns kennen
+          {intl.formatMessage({
+            id: 'LastCallButton',
+            defaultMessage: 'Lernen wir uns kennen'
+          })}
         </Button>
       </Box>
       <Image
         //mb="8"
         w={"500px"}
         src="/images/header-portrait-image.png"
-        alt="Barbara"
+        alt={intl.formatMessage({
+          id: 'LastCallImageAlt',
+          defaultMessage: 'Barbara'
+        })}
       />
     </Container>
   )

@@ -28,7 +28,6 @@ import DocsIndex from '../main-content/docs-index/components/DocsIndex';
 import Filesystem from '../main-content/filesystem/components/Filesystem';
 import IconCard from '../main-content/icon-card/components/IconCard';
 import ImageCard from '../main-content/image-card/components/ImageCard';
-import { QASMPlayground } from '../main-content/qasm-playground/components/qasm-playground';
 import JaenImage from '../JaenImage';
 
 interface IMdxEditorProps {
@@ -86,17 +85,10 @@ export const mdxEditorComponents: MdxFieldProps['components'] = {
   }) => {
     const lang = className?.replace('language-', '') || 'text';
 
-    if (playground) {
-      return (
-        <QASMPlayground
-          children={props.children}
-          wrapWithPre={false}
-          withoutSimulate={props.withoutSimulate}
-          withoutTranslate={props.withoutTranslate}
-        />
-      );
-    }
-
+    // `playground` used to swap in a QASM circuit editor here. That is a
+    // PhotonQ feature this fork inherited and never used: no recipe and no
+    // article in the CMS carries a playground, and the editor pulled in the
+    // qasm-runner gqty client and quantum-circuit behind it.
     return (
       <CodeSnippet
         language={lang}
@@ -108,7 +100,6 @@ export const mdxEditorComponents: MdxFieldProps['components'] = {
   img: JaenImage,
   Image: JaenImage,
   // CUSTOM COMPONENTS
-  QASMPlayground,
   Filesystem,
   ImageCard,
   Callout,

@@ -14,6 +14,7 @@ import {
   Separator,
 } from '@chakra-ui/react';
 import { FC, ReactNode } from 'react';
+import { useIntl } from 'react-intl';
 import { Link } from 'gatsby-plugin-jaen';
 import { Field, useColorModeValue } from 'jaen';
 import { FaTwitter } from '@react-icons/all-files/fa/FaTwitter';
@@ -21,6 +22,7 @@ import { FaGithub } from '@react-icons/all-files/fa/FaGithub';
 import { FaInstagram } from '@react-icons/all-files/fa/FaInstagram';
 import { FaFacebook } from '@react-icons/all-files/fa/FaFacebook';
 import Logo from '../../gatsby-plugin-jaen/components/Logo';
+import { useLocalizeHref } from '../../contexts/locale';
 
 const year = new Date().getFullYear();
 
@@ -28,6 +30,25 @@ const year = new Date().getFullYear();
  * Footer component.
  */
 const Footer: FC = () => {
+  const intl = useIntl();
+  const localizeHref = useLocalizeHref();
+
+  /**
+   * Prefix a site-internal path with the current locale, leave everything
+   * else alone.
+   *
+   * Only paths starting with `/` are ours: the recommendation column points
+   * at other people's sites, and the "Wichtige Links" column has no targets
+   * yet — an empty href has to stay empty rather than turn into a link to the
+   * locale's home page.
+   */
+  const localizeLinkHref = (href: string): string =>
+    href.startsWith('/') ? localizeHref(href) : href;
+
+  // The labels below have no keys in src/locales/messages.ts and stay German
+  // in every locale. They are also what the jaen field names are built from
+  // ('FooterLink' + label), so translating them here would rename the fields
+  // and orphan whatever the CMS holds.
   const links = [
     [
       {
@@ -157,7 +178,7 @@ const Footer: FC = () => {
           return (
             <Link
               key={i}
-              href={link.href}
+              href={localizeLinkHref(link.href)}
               variant="pq-footer"
               color="white"
               opacity={0.7}
@@ -312,7 +333,11 @@ const Footer: FC = () => {
           <Separator mt={8} opacity={0.2} />
           <Field.Text
             name="FooterBottomText"
-            defaultValue="Copyright © 2024 Netsnek, Florian Herbert Kleber IT & Kanbon GmbH. All rights reserved."
+            defaultValue={intl.formatMessage({
+              id: 'FooterBottomText',
+              defaultMessage:
+                'Copyright © 2024 Netsnek, Florian Herbert Kleber IT & Kanbon GmbH. All rights reserved.'
+            })}
             mt={5}
             color="white"
             opacity={0.2}

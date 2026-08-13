@@ -1,9 +1,44 @@
 import {useJaenPageIndex, usePageContext} from 'jaen'
 import {useMemo} from 'react'
 
+import {usePageLocale} from '../contexts/locale'
+
+/**
+ * The recipe index of the CURRENT locale.
+ *
+ * The recipes themselves are fanned out per locale by gatsby-source-jaen, but
+ * the LISTING is a jaen page index, and a page index reads its entries from one
+ * node's `childPages`. Asking for the canonical `JaenPage /recipes/` in every
+ * locale would list the German pages and link to the German paths, whatever
+ * language the visitor is reading.
+ *
+ * The translations in jaen-data carry a mirror index node per locale
+ * (`JaenPage /sl/recipes/`) whose children are the localized recipes. This
+ * looks for that node and falls back to the canonical one when it is absent,
+ * because an index id that resolves to nothing does not render German — it
+ * renders an empty page, which is worse than the wrong language.
+ */
+const useLocalizedIndexId = (canonicalId: string): string => {
+  const {prefix, locale} = usePageLocale()
+  const {jaenPages} = usePageContext()
+
+  return useMemo(() => {
+    if (!prefix || locale === 'de') return canonicalId
+
+    const localizedId = canonicalId.replace(
+      'JaenPage /',
+      `JaenPage /${prefix}/`
+    )
+
+    return jaenPages?.some(page => page.id === localizedId)
+      ? localizedId
+      : canonicalId
+  }, [canonicalId, jaenPages, locale, prefix])
+}
+
 export const useRecipePages = (options?: {unlimited?: boolean}) => {
   const index = useJaenPageIndex({
-    jaenPageId: 'JaenPage /recipes/'
+    jaenPageId: useLocalizedIndexId('JaenPage /recipes/')
   })
 
   // override index children to exclude a blog page if it is the current page

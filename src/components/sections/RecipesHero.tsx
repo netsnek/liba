@@ -13,6 +13,7 @@ import {
   Stack,
 } from '@chakra-ui/react';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
+import { useIntl } from 'react-intl';
 
 import { Field, useAuth } from 'jaen';
 import useNavOffset from '../../hooks/use-nav-offset';
@@ -63,6 +64,7 @@ const ScrollArrows: React.FC<ScrollArrowsProps> = ({ isVisible }) => {
 
 const RecipesHero: FC = () => {
   const navOffset = useNavOffset();
+  const intl = useIntl();
 
   const isAuthenticated = useAuth().user !== null;
 
@@ -155,8 +157,20 @@ const RecipesHero: FC = () => {
               lineHeight="1.5em"
               letterSpacing="4.2px"
             >
-              Gesund<chakra.span color="brand.500">·</chakra.span>Einfach
-              <chakra.span color="brand.500">·</chakra.span>Ehrlich
+                {intl.formatMessage({
+                id: 'EyebrowHealthy',
+                defaultMessage: 'Gesund'
+              })}
+              <chakra.span color="brand.500">·</chakra.span>
+              {intl.formatMessage({
+                id: 'EyebrowSimple',
+                defaultMessage: 'Einfach'
+              })}
+              <chakra.span color="brand.500">·</chakra.span>
+              {intl.formatMessage({
+                id: 'EyebrowHonest',
+                defaultMessage: 'Ehrlich'
+              })}
             </Heading>
             <Field.Text
               as={Heading}
@@ -165,7 +179,10 @@ const RecipesHero: FC = () => {
               fontWeight="900"
               textAlign="left"
               name="RecipeHeroTitle"
-              defaultValue="<u>Rezepte</u>"
+              defaultValue={intl.formatMessage({
+                id: 'RecipeHeroTitle',
+                defaultMessage: '<u>Rezepte</u>'
+              })}
             />
             <Field.Text
               as={Text}
@@ -173,7 +190,11 @@ const RecipesHero: FC = () => {
               opacity={0.5}
               textAlign="left"
               name="RecipeHeroLead"
-              defaultValue="Werde dir bewusst, wie deine Ernährung Körper und Geist beeinflusst – und erlerne die Kunst, dein Wohlbefinden gezielt zu steuern."
+              defaultValue={intl.formatMessage({
+                id: 'RecipeHeroLead',
+                defaultMessage:
+                  'Werde dir bewusst, wie deine Ernährung Körper und Geist beeinflusst – und erlerne die Kunst, dein Wohlbefinden gezielt zu steuern.'
+              })}
             />
           </VStack>
           <Box gridArea="customer" p={16}>
@@ -186,7 +207,10 @@ const RecipesHero: FC = () => {
               fontWeight="900"
               textAlign="center"
               name="RecipeLead2"
-              defaultValue="Was gibts heute?"
+              defaultValue={intl.formatMessage({
+                id: 'RecipeLead2',
+                defaultMessage: 'Was gibts heute?'
+              })}
             />
             {/* Any additional content for the customer area goes here */}
           </Box>
