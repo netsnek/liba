@@ -9,3 +9,6 @@ node_modules
 src/.DS_Store
 
 .vscode/tasks.json
+
+# Agent tooling, installed per checkout
+.agents/
