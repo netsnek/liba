@@ -1,4 +1,18 @@
-import { AccordionButtonProps, Box, Center, CenterProps, LinkProps, Icon } from '@chakra-ui/react';
+// v2's glyphs came from @chakra-ui/icons, which stopped at v2. They are
+// vendored unchanged in src/components/icons/chakra; the codemod's react-icons
+// substitutes are a different drawing and the package is not a dependency here.
+import {
+  ArrowForwardIcon,
+  ChevronDownIcon
+} from '../../../../components/icons/chakra';
+import {
+  Accordion,
+  AccordionItemTriggerProps,
+  Box,
+  Center,
+  CenterProps,
+  LinkProps
+} from '@chakra-ui/react';
 import { Link } from 'gatsby-plugin-jaen';
 import { MouseEvent, createRef } from 'react';
 import { NavMenuItem } from '../../../../utils/navigation/types';
@@ -6,7 +20,6 @@ import {
   activeMenuItemProps,
   inactiveMenuItemProps
 } from '../vars/pageDirectory';
-import { LuArrowRight } from 'react-icons/lu';
 
 /**
  * Handles clicks on links in the main navigation menu. If the target is not an anchor element, the default action is prevented, which prevents the page from reloading.
@@ -41,10 +54,10 @@ export const generateMenuItem = (
   const accordionItemRef = createRef<HTMLDivElement>();
 
   const externalLinkIcon = (
-    <Icon transform={`rotate(-45deg)`} ml={2} asChild><LuArrowRight /></Icon>
+    <ArrowForwardIcon transform={`rotate(-45deg)`} ml={2} />
   );
 
-  const styleProps: CenterProps & AccordionButtonProps & LinkProps = {
+  const styleProps: CenterProps & AccordionItemTriggerProps & LinkProps = {
     _hover: { opacity: 1 }
   };
   if (item.isActive)
@@ -83,10 +96,14 @@ export const generateMenuItem = (
       <Accordion.Item
         ref={accordionItemRef}
         key={item.href + item.name}
-        value={item.href + item.name}
+        // v2 kept href+name as the item's DOM id and expanded items by their
+        // numeric position. v3 expands by value, so the value has to carry that
+        // same position, which is what PageDirectory holds in its state.
+        value={String(expandedIdx)}
         css={{
-          // Remove padding from last accordion item
-          '& .chakra-accordion__panel': {
+          // Remove padding from last accordion item. v3 moved the panel's
+          // padding from the panel itself onto the body slot inside it.
+          '& .chakra-accordion__itemBody': {
             paddingBottom: 0
           }
         }}
@@ -94,77 +111,91 @@ export const generateMenuItem = (
         // This is a hack to remove the bottom border from the last accordion item
         borderBottomWidth="0 !important"
       >
-        {({ isExpanded }) => (
-          <>
-            <Link
-              to={item.href}
-              onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-                const target = e.target as HTMLElement;
-                const hasClickedOnArrow =
-                  target instanceof SVGElement ||
-                  target instanceof SVGPathElement;
-                updateExpandedIdx(
-                  expandedIdx,
-                  hasClickedOnArrow ? 'toggle' : 'set'
-                );
-                linkClickHandler(e);
-                if (!hasClickedOnArrow && closeMobileDrawer) {
-                  closeMobileDrawer();
-                }
+        {/* v2's AccordionItem took a render prop that handed out isExpanded.
+            v3 has no such prop; the open state reaches the markup as the
+            item's data-state, which the indicator's _open below reads. */}
+        <Link
+          to={item.href}
+          onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+            const target = e.target as HTMLElement;
+            const hasClickedOnArrow =
+              target instanceof SVGElement || target instanceof SVGPathElement;
+            updateExpandedIdx(
+              expandedIdx,
+              hasClickedOnArrow ? 'toggle' : 'set'
+            );
+            linkClickHandler(e);
+            if (!hasClickedOnArrow && closeMobileDrawer) {
+              closeMobileDrawer();
+            }
+          }}
+        >
+          <Accordion.ItemTrigger
+            {...(item.isActive ? activeMenuItemProps : inactiveMenuItemProps)}
+            {...styleProps}
+            borderRadius="md"
+            py={1.5}
+            backgroundColor={
+              item.isActive ? semanticPath + 'bgColor' : undefined
+            }
+          >
+            <Box as="span" flex="1" wordBreak="break-all">
+              {item.name}
+              {item.isExternal && externalLinkIcon}
+            </Box>
+            <Center
+              {...styleProps}
+              as="span"
+              borderRadius="sm"
+              transition="background-color 0.2s ease-in-out"
+              backgroundColor="transparent"
+              _hover={{
+                bgColor: semanticPath + 'button.icon.hoverContainerBgColor'
               }}
             >
-              <Accordion.ItemTrigger
-                {...(item.isActive
-                  ? activeMenuItemProps
-                  : inactiveMenuItemProps)}
-                {...styleProps}
-                borderRadius="md"
-                py={1.5}
-                backgroundColor={
-                  item.isActive ? semanticPath + 'bgColor' : undefined
-                }
+              <Accordion.ItemIndicator
+                className="prv-link"
+                opacity="inherit"
+                // v2 read isExpanded from the render prop and turned the arrow
+                // between -90deg and 0. The item's own open state drives it
+                // now, so the arrow can never disagree with the panel below it.
+                transform="rotate(-90deg)"
+                // v3's base recipe turns the open indicator with the CSS
+                // `rotate` property, which composes with `transform` rather
+                // than replacing it, so it has to be pinned back to zero for
+                // the arrow to land where v2 put it.
+                _open={{ transform: 'rotate(0deg)', rotate: '0deg' }}
+                transition="transform 0.2s ease-in-out"
               >
-                <Box as="span" flex="1" wordBreak="break-all">
-                  {item.name}
-                  {item.isExternal && externalLinkIcon}
-                </Box>
-                <Center
-                  {...styleProps}
-                  as="span"
-                  borderRadius="sm"
-                  transition="background-color 0.2s ease-in-out"
-                  backgroundColor="transparent"
-                  _hover={{
-                    bgColor: semanticPath + 'button.icon.hoverContainerBgColor'
-                  }}
-                >
-                  <Accordion.ItemIndicator
-                    className="prv-link"
-                    opacity="inherit"
-                    transform={`rotate(${isExpanded ? 0 : -90}deg)`}
-                  />
-                </Center>
-              </Accordion.ItemTrigger>
-            </Link>
-            <Accordion.ItemContent position="relative"><Accordion.ItemBody>
-                <Box
-                  _before={{
-                    content: '""',
-                    display: 'block',
-                    position: 'absolute',
-                    top: 2,
-                    borderRadius: 'full',
-                    left: '10px',
-                    width: '1px',
-                    height: 'calc(100% - 0.5rem)',
-                    backgroundColor: 'leftNav.accordion.panel.borderLeftColor'
-                  }}
-                >
-                  {children?.map(child => child.item)}
-                </Box>
-              </Accordion.ItemBody></Accordion.ItemContent>
-          </>
-        )}
+                {/* v2's AccordionIcon was Chakra v2's own ChevronDown at
+                    `fontSize: 1.25em`, which is the glyph vendored into
+                    icons/chakra. An ItemIndicator with no children falls back
+                    to v3's built-in chevron instead, a different path that
+                    renders a visibly different arrow at this size. */}
+                <ChevronDownIcon boxSize="1.25em" />
+              </Accordion.ItemIndicator>
+            </Center>
+          </Accordion.ItemTrigger>
+        </Link>
+        <Accordion.ItemContent position="relative">
+          <Accordion.ItemBody>
+            <Box
+              _before={{
+                content: '""',
+                display: 'block',
+                position: 'absolute',
+                top: 2,
+                borderRadius: 'full',
+                left: '10px',
+                width: '1px',
+                height: 'calc(100% - 0.5rem)',
+                backgroundColor: 'leftNav.accordion.panel.borderLeftColor'
+              }}
+            >
+              {children?.map(child => child.item)}
+            </Box>
+          </Accordion.ItemBody>
+        </Accordion.ItemContent>
       </Accordion.Item>
     );
   } else {

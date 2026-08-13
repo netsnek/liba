@@ -15,27 +15,13 @@ import {
   Separator,
 } from '@chakra-ui/react';
 import { ProductCard } from './ProductCard';
-
-interface IJaenProduct {
-  handle: string;
-  tags?: string[];
-  title: string;
-  description?: string;
-  price?: string;
-  createdAt: string;
-  featuredMedia?: {
-    image: {
-      src: string;
-      altText?: string | null;
-    };
-  };
-  media: Array<{
-    image: {
-      src: string;
-      altText?: string | null;
-    };
-  }>;
-}
+// The hook's IJaenProduct is the real shape, so it is imported rather than
+// restated. A near-copy of it used to live here and the two had drifted:
+// this one made `featuredMedia` optional where the hook makes it nullable, and
+// it carried a `price: string` the hook has never produced (prices live on
+// `variants[].price` as numbers). recipes/index.tsx feeds this component
+// straight out of the hook, so the copy was the half that was wrong.
+import type { IJaenProduct } from '../hooks/use-products';
 
 interface IAbcProducts {
   [key: string]: IJaenProduct[];

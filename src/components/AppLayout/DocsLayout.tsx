@@ -141,12 +141,22 @@ const DocsLayout: FC<DocsLayoutProps> = ({ children, path, isCommunity }) => {
                     fontSize="xs"
                   >
                     <VStack rowGap={1} textAlign="left">
+                      {/* v2's `right-bottom-nav` link variant, spelled out.
+                          The recipe in styles/theme/recipes.ts dropped it
+                          because this is its only call site and `links` above
+                          is empty, so nothing selects it and nothing renders.
+                          The two declarations the call site already passed
+                          (`display`, `w`) were the variant's own; the fade is
+                          the rest of it, kept here so filling `links` in again
+                          still looks like v2 did. */}
                       <Links
                         links={links}
                         props={{
-                          variant: 'right-bottom-nav',
                           w: '100%',
-                          display: 'block'
+                          display: 'block',
+                          opacity: 0.7,
+                          _hover: { opacity: 1 },
+                          transition: 'opacity 0.1s ease-in-out'
                         }}
                       />
                     </VStack>

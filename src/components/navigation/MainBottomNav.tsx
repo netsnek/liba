@@ -1,4 +1,11 @@
-import { Flex, Spacer, Text, Icon } from '@chakra-ui/react';
+// The codemod swapped @chakra-ui/icons for react-icons, which this site does
+// not depend on and whose glyphs are not the same drawing. The two chevrons
+// are vendored unchanged in src/components/icons/chakra instead.
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon
+} from '../../components/icons/chakra';
+import { Flex, Spacer, Text } from '@chakra-ui/react';
 import { FC, useMemo } from 'react';
 import { useLocation } from '@reach/router';
 import {
@@ -10,7 +17,6 @@ import { useCMSManagementContext } from 'jaen';
 import { TLinkData } from '../types';
 import { TAdjacentPages } from '../../utils/navigation/types';
 import { Link } from 'gatsby-plugin-jaen';
-import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 
 interface MainBottomNavProps {
   previousPage?: TLinkData;
@@ -54,7 +60,7 @@ const MainBottomNav: FC<MainBottomNavProps> = ({}) => {
     >
       {pages.prev && (
         <Link to={pages.prev.href} {...props}>
-          <Icon mr={2} asChild><LuChevronLeft /></Icon>
+          <ChevronLeftIcon mr={2} />
           <Text as="span" verticalAlign="middle">
             {pages.prev.name}
           </Text>
@@ -66,7 +72,7 @@ const MainBottomNav: FC<MainBottomNavProps> = ({}) => {
           <Text as="span" verticalAlign="middle">
             {pages.next.name}
           </Text>
-          <Icon ml={2} asChild><LuChevronRight /></Icon>
+          <ChevronRightIcon ml={2} />
         </Link>
       )}
     </Flex>

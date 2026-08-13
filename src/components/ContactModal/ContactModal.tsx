@@ -13,6 +13,7 @@ import {
 import React from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { CheckboxStyled } from './CheckboxStyled'
+import { DialogCloseButton } from '../DialogCloseButton'
 
 export interface ContactFormValues {
   firstName: string
@@ -70,7 +71,12 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   return (
     <Dialog.Root
       open={isOpen}
-      size='xl'
+      // v2 was `size="2xl"`, and the dialog size names all shifted one step up
+      // the sizes scale in v3: the recipe maps xs->sizes.sm, sm->md, md->lg,
+      // lg->2xl, xl->4xl. v2's 2xl was maxW 42rem; the codemod's `xl` is
+      // sizes.4xl = 56rem, 224px wider. `lg` is the size that resolves to the
+      // same 42rem v2 painted.
+      size="lg"
       preventScroll={false}
       onOpenChange={e => {
         if (!e.open) {
@@ -88,7 +94,9 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 void handleSubmit(onSubmit)(event)
               }}
             >
-              <Dialog.CloseTrigger />
+              {/* Was a childless <Dialog.CloseTrigger/>, which draws no X at
+                  all. See DialogCloseButton for what v2 painted here. */}
+              <DialogCloseButton />
               <Dialog.Body
                 p={{
                   base: 4,
@@ -108,7 +116,13 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     Kontaktiere mich
                   </Heading>
 
-                  <Text size="b2015">
+                  {/*
+                    `size="b2015"` stood here and is dropped, not translated:
+                    neither the site's v2 Text theme nor Chakra's own defined
+                    any Text sizes, so it resolved to nothing and the paragraph
+                    has always rendered at the inherited size.
+                  */}
+                  <Text>
                     Ich freue mich über deine Nachricht und werde mich
                     schnellstmöglich bei dir melden.
                   </Text>

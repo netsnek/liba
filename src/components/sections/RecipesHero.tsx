@@ -106,16 +106,24 @@ const RecipesHero: FC = () => {
           >
             {/* <AspectRatio ratio={1 / 1.04} w="full" h="auto" maxH="700px"> */}
               <Box position="relative" w="full" h="full">
+                {/* v2's `as={Field.Image}` took the field's own props alongside
+                    the style props. asChild makes the field a real child, so
+                    `name`, `defaultValue` and `alt` go with it while the style
+                    props stay on the Box — the codemod left all of them on the
+                    Box, where `name` is not a prop at all and `defaultValue`
+                    would have become an uncontrolled-input attribute.
+                    The Box's class reaches the same element it reached in v2:
+                    the field hands its className down to the picture. */}
                 <Box
-                  defaultValue="/images/sweets-image-3.png"
-                  name="RecipeHeroimage"
-                  alt="RecipeHero image"
                   objectFit="contain"
                   w="full"
                   h="full"
                   //ml={{ base: 8, md: 16 }}
-                  css={{}}
-                  asChild><Field.Image /></Box>
+                  asChild><Field.Image
+                    name="RecipeHeroimage"
+                    defaultValue="/images/sweets-image-3.png"
+                    alt="RecipeHero image"
+                  /></Box>
                 {/* <Image
                   src="images/header-portrait-image.png"
                   alt="RecipeHero image"

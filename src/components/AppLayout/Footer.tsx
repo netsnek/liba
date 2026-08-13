@@ -13,10 +13,9 @@ import {
   VStack,
   Separator,
 } from '@chakra-ui/react';
-import { useColorModeValue } from "../ui/color-mode";
 import { FC, ReactNode } from 'react';
 import { Link } from 'gatsby-plugin-jaen';
-import { Field } from 'jaen';
+import { Field, useColorModeValue } from 'jaen';
 import { FaTwitter } from '@react-icons/all-files/fa/FaTwitter';
 import { FaGithub } from '@react-icons/all-files/fa/FaGithub';
 import { FaInstagram } from '@react-icons/all-files/fa/FaInstagram';

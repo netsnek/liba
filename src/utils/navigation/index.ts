@@ -8,6 +8,23 @@ import {
 } from './types';
 
 /**
+ * Strips the locale prefix from a path so it can be compared against the
+ * canonical (unprefixed) paths the CMS manager emits. Paths that do not carry
+ * the prefix pass through unchanged, so default-locale paths (which are served
+ * unprefixed) are safe to feed in with any prefix value.
+ * @param path  The path to strip, e.g. `/sl/docs/foo`
+ * @param localePrefix  The locale prefix without slashes, e.g. `sl`
+ * @returns  The canonical path, e.g. `/docs/foo`
+ */
+export function stripLocalePrefix(path: string, localePrefix?: string): string {
+  if (!localePrefix) return path;
+  if (path === `/${localePrefix}` || path === `/${localePrefix}/`) return '/';
+  if (path.startsWith(`/${localePrefix}/`))
+    return path.slice(localePrefix.length + 1);
+  return path;
+}
+
+/**
  * Converts a page tree to a usable menu data structure.
  * @param manager The CMS manager instance
  * @param currentPath  The current path of the page

@@ -1,5 +1,6 @@
-import { useAuth } from 'jaen';
-import { DarkMode, LightMode, useColorMode } from "../ui/color-mode";
+// The colour mode belongs to the provider gatsby-plugin-jaen mounts, so jaen
+// hands out DarkMode/LightMode/useColorMode; v3 itself dropped all three.
+import { DarkMode, LightMode, useAuth, useColorMode } from 'jaen';
 import {
   Box,
   BoxProps,
@@ -12,7 +13,7 @@ import {
   LinkProps,
   Spacer,
   VStack,
-  useDisclosure,
+  useDisclosure
 } from '@chakra-ui/react';
 import { useLocation } from '@reach/router';
 import { Link } from 'gatsby-plugin-jaen';
@@ -122,7 +123,7 @@ const TopNav: FC<ITopNavProps> = ({ path, children }) => {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (windowSize.width >= 768 && isOpen) closeDrawer();
+    if (windowSize.width >= 768 && open) closeDrawer();
   }, [windowSize.width]);
 
   const openDrawer = () => {
@@ -321,7 +322,9 @@ const TopNav: FC<ITopNavProps> = ({ path, children }) => {
           {children}
         </VStack>
       </Center>
-      <MobileNavDrawer isOpen={isOpen} onOpen={onOpen} onClose={closeDrawer} />
+      {/* MobileNavDrawer's own prop keeps the v2 spelling; only useDisclosure
+          renamed its field. */}
+      <MobileNavDrawer isOpen={open} onOpen={onOpen} onClose={closeDrawer} />
     </>
   );
 };

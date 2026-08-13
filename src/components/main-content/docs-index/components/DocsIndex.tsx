@@ -37,7 +37,7 @@ const DocsIndex: React.FC<{
 
   if (type === 'toc') {
     return (
-      <List.Root as='ol' marginInlineStart="2em">
+      <List.Root as="ol" marginInlineStart="2em">
         {pages.map((child, index) => (
           <List.Item key={index} mb="2">
             <Link to={manager.pagePath(child.id)} mb="2">
@@ -53,7 +53,7 @@ const DocsIndex: React.FC<{
   }
 
   return (
-    <SimpleGrid columns={{ base: 1, sm: 2 }} gap="4" gap="4">
+    <SimpleGrid columns={{ base: 1, sm: 2 }} gap="4">
       {pages.map((child, index) => {
         return (
           <ImageCard

@@ -27,7 +27,10 @@ import { useContactModal } from '../../services/contact';
 import { UncontrolledMdxField } from 'jaen-fields-mdx';
 import SvgMdxEditor from '../mdx-editor/SvgMdxEditor';
 import { Interface } from 'readline';
-import { LuPencil, LuSettings } from 'react-icons/lu';
+// The codemod rewrote v2's @chakra-ui/icons import to react-icons/lu, a package
+// this site does not depend on and whose glyphs are not the ones v2 drew. The
+// two icons are vendored locally instead, unchanged — see icons/chakra.
+import { EditIcon, SettingsIcon } from '../icons/chakra';
 
 interface ScrollArrowsProps {
   isVisible: boolean;
@@ -99,14 +102,17 @@ const RecipeHero: FC<RecipeHeroProps> = ({ defaultHeading, defaultLead, defautlI
     <Button
       variant="outline"
       colorPalette={isEditing ? 'red' : undefined}
-      onClick={() => toggleIsEditing()}><LuPencil />{isEditing ? 'Stop Editing' : 'Edit'}</Button>
+      onClick={() => toggleIsEditing()}><EditIcon />{isEditing ? 'Stop Editing' : 'Edit'}</Button>
 
+    {/* jaen's Link widens its props to anything, so leftIcon type-checks
+        here and then reaches a v3 Button that has no such prop and drops
+        the icon on the floor. As a child it renders again. */}
     <Link
-      leftIcon={<LuSettings />}
       variant="outline"
       as={Button}
       to={`/cms/pages/#${btoa(jaenPage.id)}`}
     >
+      <SettingsIcon />
       Page Settings
     </Link>
   </ButtonGroup>
@@ -151,7 +157,10 @@ const RecipeHero: FC<RecipeHeroProps> = ({ defaultHeading, defaultLead, defautlI
                     w="75%"
                   //borderRadius="full"
                   >
-                    <Field.Image name="RecipeHeroimage" defaultValue={defautlImage} disabled />
+                    {/* isDisabled is jaen's own field prop (it turns the CMS
+                        highlight off), not Chakra's isDisabled, so the codemod's
+                        rename to `disabled` took it away from the field. */}
+                    <Field.Image name="RecipeHeroimage" defaultValue={defautlImage} isDisabled />
                     {/* <Image src={defautlImage} alt="RecipeHero image" objectFit="cover" w="full" h="full" /> */}
                   </AspectRatio>
                   <chakra.svg

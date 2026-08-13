@@ -13,7 +13,6 @@ import {
 } from '@chakra-ui/react';
 import { Link as GatsbyLink } from 'gatsby';
 import { css } from '@emotion/react';
-import { v4 as uuidv4 } from 'uuid';
 
 // Define the product interface for better type safety
 interface Product {
@@ -25,12 +24,16 @@ interface Product {
   compareAtPrice?: string;
   discount?: string;
   createdAt: string;
+  // `| null`, not just optional. The recipe cards are fed `IJaenProduct` from
+  // hooks/use-products, which declares featuredMedia as an object OR null, and
+  // an absent key and a null value are different types. Widening here rather
+  // than narrowing the hook: the hook is the shape the data actually has.
   featuredMedia?: {
     image: {
       src: string;
       altText?: string | null;
     };
-  };
+  } | null;
   media?: Array<{
     image: {
       src: string;
@@ -315,8 +318,20 @@ export const ProductCard = ({
     borderline = false;
   }
 
-  // Generate a unique ID for radio inputs
-  const cardId = uuidv4();
+  // A stable id for this card's radio group.
+  //
+  // This was `uuidv4()`, called straight in the render body, so the server and
+  // the browser each minted a different id. The radios are what drive the
+  // image preview: the CSS matches `.radioimg:checked + .main`, and the hover
+  // labels point at the ids through `htmlFor`. With the ids re-rolled on the
+  // client, React's hydration replaced the markup and the two `<label>`s in the
+  // preview column pointed at inputs from the server's pass.
+  //
+  // useId is React 18's answer to exactly this: one value, generated from the
+  // component's position in the tree, identical on both sides of hydration. It
+  // also drops the `uuid` import, which was never a declared dependency here
+  // and shipped without types.
+  const cardId = React.useId();
 
   // Determine if the border line should be displayed
   borderline = borderline !== undefined ? borderline : true;
@@ -365,7 +380,9 @@ export const ProductCard = ({
         base: 'center',
         md: 'left',
       }}
-      asChild><GatsbyLink to={path}>
+      asChild
+    >
+      <GatsbyLink to={path}>
           <Box
             className="pcard"
             position="relative"
@@ -473,13 +490,19 @@ export const ProductCard = ({
               borderColor="#f9f9f9"
               boxShadow="sm"
             >
-              {/* Image preview line */}
+              {/* Image preview line.
+
+                  The padding reads a raw custom property because it has to
+                  subtract from a scale value. v3 renamed the space namespace to
+                  spacing; the old --chakra-space-5 would still parse, resolve
+                  to nothing, and leave the calc invalid, so the padding would
+                  vanish without a word. */}
               <VStack
                 className="imgline"
                 position="absolute"
                 opacity="0"
                 boxSize={'full'}
-                py="calc(var(--chakra-space-5) - 2px)"
+                py="calc(var(--chakra-spacing-5) - 2px)"
                 px="1"
               >
                 {previewMedia.slice(0, 3).map((media, index) => (
@@ -521,6 +544,7 @@ export const ProductCard = ({
               </VStack>
             </Box>
           </Box>
-        </GatsbyLink></VStack>
+      </GatsbyLink>
+    </VStack>
   );
 };

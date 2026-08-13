@@ -1,6 +1,9 @@
 import { Field } from 'jaen';
-import { JaenFieldProps } from 'jaen/dist/connectors/connect-field';
-import { ImageFieldProps } from 'jaen/dist/fields/ImageField';
+// Both types come from jaen's package root now. The old deep `jaen/dist/...`
+// paths stopped resolving, and a failed type import is quiet: JaenFieldProps
+// became `any`, which widened this component to FC<any> and swallowed the very
+// error the `@ts-expect-error` below is there to cover.
+import { ImageFieldProps, JaenFieldProps } from 'jaen';
 import { AspectRatio, Box } from '@chakra-ui/react';
 import { FC } from 'react';
 

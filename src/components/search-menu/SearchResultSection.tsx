@@ -29,11 +29,25 @@ export const SearchResultSectionTitle: FC<
   const heading = (
     <Heading
       key={-1}
-      // size, not fontSize: see `siteHeadingSizes` in styles/theme/recipes.
-      // It stays ahead of the `{...props}` spread, and a caller's fontSize now
-      // wins at every width instead of only below 768px, because the selected
-      // size emits no media rule for font-size.
-      size="menu-group"
+      // v2 set this label with a bare `fontSize="12px"` prop, which replaced
+      // the default size xl's whole responsive `fontSize` array. v3 serialises
+      // the recipe first, so xl's `['3xl', null, '4xl']` arrives as a flat
+      // entry plus an `@media (min-width: 48rem)` key that a prop cannot
+      // reach: 12px below 768px and 36px above it, a twelve-pixel label at
+      // thirty-six on every page that can be reached with the `/` key.
+      //
+      // `h6` is picked for its shape rather than its name: it is one of the
+      // sizes styles/theme/recipes.ts defines itself, so it emits no media
+      // rule for font-size (and no textStyle, unlike the sizes that merge with
+      // v3's own scale), which lets the 12px below win at every width again.
+      // Its `lineHeight` is `[1.33, null, 1.2]`, which is what v2 inherited
+      // from size xl and kept. Both stay ahead of the `{...props}` spread so a
+      // caller can still override either.
+      //
+      // netsnek.com spells this as a `menu-group` entry in `siteHeadingSizes`;
+      // liba's recipes.ts has no such entry, and adding one is a theme change.
+      size="h6"
+      fontSize="12px"
       {...(!icon && {
         mb: 2,
         mt: idx === 0 ? 2 : 5

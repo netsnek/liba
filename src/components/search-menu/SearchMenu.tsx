@@ -1,13 +1,12 @@
 import {
   Center,
-  ThemeProvider,
   VStack,
   useDisclosure,
   Text,
   Box,
   BoxProps,
   ButtonProps,
-  Separator,
+  Separator
 } from '@chakra-ui/react';
 import {
   FC,
@@ -18,24 +17,13 @@ import {
   useRef,
   useState
 } from 'react';
-import { FaFlask } from '@react-icons/all-files/fa/FaFlask';
-
-import {
-  fetchDefaultSearchresult,
-  searchDocs,
-  searchSocialPosts,
-  searchUser
-} from '../../utils/search';
 import useSearch from '../../hooks/use-search';
-import theme from '../../styles/theme/theme';
 import {
   SearchResultSection,
   SearchResultSectionTitle
 } from './SearchResultSection';
 import SearchButton from './SearchButton';
 import SearchModal from './SearchModal';
-import TbBooks from '../icons/tabler/TbBooks';
-import TbUser from '../icons/tabler/TbUser';
 import { useAuth } from 'jaen';
 import { navigate } from 'gatsby';
 import { useSearchContext } from '../../contexts/search';
@@ -64,8 +52,6 @@ const SearchMenu: FC<SearchMenuProps> = ({ ...props }) => {
   const [query] = useDebounce(searchQuery, 500);
 
   const search = useSearch(query);
-
-  console.log('the search', search);
 
   const location = useLocation();
 
@@ -240,7 +226,6 @@ const SearchMenu: FC<SearchMenuProps> = ({ ...props }) => {
     });
   }, [search.searchResult, navigateIdx]);
 
-  console.log('DATA', data);
   /**
    * Navigate to the active item's href
    */
@@ -296,11 +281,12 @@ const SearchMenu: FC<SearchMenuProps> = ({ ...props }) => {
                 <SearchResultSection
                   section={section}
                   idx={itemIdx}
-                  query={searchQuery}
+                  query={searchQuery || ''}
                   key={sidx}
                   defaultHighlight={itemIdx === 0}
                   icon={chapter.icon}
-                  isDocs={ true
+                  isDocs={
+                    true
                     // !!section.to?.startsWith('/docs/') ||
                     // !!section.results[0]?.to?.startsWith('/docs/')
                   }
@@ -318,7 +304,24 @@ const SearchMenu: FC<SearchMenuProps> = ({ ...props }) => {
   }, [data, navigateIdx]);
 
   return (
-    <ThemeProvider value={system}>
+    /**
+     * No provider of its own. v2 wrapped this in a bare `<ThemeProvider>` so
+     * that the CMS routes, where Layout mounts no site theme, would still
+     * resolve the site's tokens.
+     *
+     * The cost of keeping it here is that SearchMenu renders in four places
+     * (TopNav, AltTopNav, MobileNavDrawer, the Toolbar shadow) and in v3 a
+     * provider is also the global-style emitter, so each mount would emit the
+     * complete token block again on top of the one Layout already emits.
+     *
+     * The first three call sites sit inside Layout's site provider already.
+     * Only the CMS path needs its own, so the provider lives in the Toolbar
+     * shadow (gatsby-plugin-jaen/components/Toolbar.tsx), which is the only
+     * mount that renders inside jaen's frame, and it uses `chromeSystem` —
+     * the site's tokens without its html and body rules, which is exactly
+     * what v2's bare ThemeProvider did.
+     */
+    <>
       <SearchButton openModal={onOpen} navigate={handleNavigate} {...props} />
       <SearchModal
         defaultQuery={searchQuery}
@@ -330,7 +333,7 @@ const SearchMenu: FC<SearchMenuProps> = ({ ...props }) => {
         handleNavigate={handleNavigate}
         openActiveItem={handleOpenActiveItem}
       />
-    </ThemeProvider>
+    </>
   );
 };
 

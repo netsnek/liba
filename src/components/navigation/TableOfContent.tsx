@@ -2,7 +2,9 @@ import { HStack, Heading, Stack, VStack, Separator } from '@chakra-ui/react';
 import { FC } from 'react';
 import useTocNavigation from '../../hooks/use-toc-navigation';
 
-import { MdastRoot } from 'jaen-fields-mdx/dist/MdxField/components/types';
+// The deep dist path is not reachable through the package's "exports" map;
+// jaen-fields-mdx re-exports the type from its root.
+import { MdastRoot } from 'jaen-fields-mdx';
 import { Link } from 'gatsby-plugin-jaen';
 import { useTOCContext } from '../../contexts/toc';
 

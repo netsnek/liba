@@ -78,7 +78,17 @@ const Hero: FC = () => {
     })
   };
 
-  const ComponentFade = useBreakpointValue({ base: VStack, md: FadeIn });
+  /**
+   * The `?? VStack` is the base value again, and it can never be reached.
+   * `useBreakpointValue` types its return as `T | undefined` because a value
+   * object may be missing the matched breakpoint's key, but it also narrows the
+   * media queries it evaluates to `Object.keys(value)`, so the only names it can
+   * match here are the two spelled out below. Naming the fallback is what makes
+   * this a component type rather than a possibly-undefined one, which `asChild`
+   * needs — in v2 the same `undefined` would silently have rendered the plain
+   * VStack.
+   */
+  const ComponentFade = useBreakpointValue({ base: VStack, md: FadeIn }) ?? VStack;
 
   return (
     <Box as="header" backgroundColor='#dee9ec'>
@@ -109,16 +119,24 @@ const Hero: FC = () => {
           >
             <AspectRatio ratio={1 / 1.04} w="full" h="auto" maxH="700px">
               <Box position="relative" w="full" h="full">
+                {/* v2's `as={Field.Image}` took the field's own props alongside
+                    the style props. asChild makes the field a real child, so
+                    `name`, `defaultValue` and `alt` go with it while the style
+                    props stay on the Box — the codemod left all of them on the
+                    Box, where `name` is not a prop at all and `defaultValue`
+                    would have become an uncontrolled-input attribute.
+                    The Box's class reaches the same element it reached in v2:
+                    the field hands its className down to the picture. */}
                 <Box
-                  defaultValue="/images/header-portrait-image.png"
-                  name="heroimage"
-                  alt="hero image"
                   objectFit="cover"
                   w="full"
                   h="full"
                   ml={{ base: 8, md: 16 }}
-                  css={{}}
-                  asChild><Field.Image /></Box>
+                  asChild><Field.Image
+                    name="heroimage"
+                    defaultValue="/images/header-portrait-image.png"
+                    alt="hero image"
+                  /></Box>
                 {/* <Image
                   src="images/header-portrait-image.png"
                   alt="hero image"

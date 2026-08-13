@@ -137,13 +137,25 @@ const Step: React.FC<IStepProps> = ({ isLeft, position }) => {
           //borderLeft={isLeft ? "5px solid" : "none"}
           //borderRight={isLeft ? "none" : "5px solid"}
           >
-            <Text
-              color="brand.900"
-              size="24"
-              fontWeight="semibold"
-              textAlign={'left'}
-              asChild
-            ><Heading>{'Schritt ' + position}</Heading></Text>
+            {/*
+              v2 spelled this `<Text as={Heading} size="24" ...>` and it
+              rendered one <h2>. Text contributed nothing that survived:
+              Heading's own __css was spread last and replaced it, and `size`
+              reached neither component — v2's omitThemingProps stripped it off
+              Text before the `as` element was built, and the site's v2 Text
+              theme declared no sizes for it to match anyway. So the heading
+              rendered at Heading's default size xl with the three style props
+              on top, which is exactly what stands here now.
+
+              The codemod turned `as` into `asChild`, which kept the wrapper
+              honestly but no longer harmlessly: a real Text now emits its own
+              class beside the heading recipe's, `fontWeight: semibold` and the
+              recipe's `bold` have equal specificity, and stylesheet order picks
+              the winner. Dropping the wrapper removes the coin flip.
+            */}
+            <Heading color="brand.900" fontWeight="semibold" textAlign={'left'}>
+              {'Schritt ' + position}
+            </Heading>
             <Field.Text
               name="lead"
               fontWeight="semibold"
@@ -192,8 +204,16 @@ export const StepsSection = connectBlock(
           md: '8'
         }}
         //bgImage={blockContext!.position % 2 !== 0 ? '/images/about_us/thread1.svg' : undefined}
+        // Both bgImage values below carry their own url(). v2's bgImage had a
+        // transform that wrapped a bare path for you; v3 hands the value to
+        // background-image untouched, so `/images/about_us/side_shape.svg`
+        // emits an invalid declaration that the parser drops. Nothing warns —
+        // the decorative shapes behind every third step just stop being drawn.
         bgImage={{
-          md: position % 3 === 0 ? '/images/about_us/side_shape.svg' : undefined
+          md:
+            position % 3 === 0
+              ? 'url(/images/about_us/side_shape.svg)'
+              : undefined
         }}
         bgRepeat="no-repeat"
         bgPos="right -8rem bottom 0"
@@ -220,9 +240,7 @@ export const StepsSection = connectBlock(
           right={'0'}
           h={'100%'}
           w={'100%'}
-          bgImage={
-            isLeft ? '/images/about_us/thread1.svg' : undefined
-          }
+          bgImage={isLeft ? 'url(/images/about_us/thread1.svg)' : undefined}
           bgRepeat="no-repeat"
           bgPos={'0 -20px'}
           bgSize="contain"
@@ -260,7 +278,13 @@ const RecipePage: React.FC<PageProps> = props => {
           </Box>
           <Box w="full">
             <Field.Section
-              as={Stack}
+              // jaen types `as` as ComponentType<HTMLAttributes<HTMLElement>>,
+              // which a v3 Chakra component no longer satisfies: StackProps
+              // redefines color, height and width away from the HTML ones.
+              // The field only ever spreads props onto it, so the cast is
+              // safe; the declaration is jaen's to widen to ElementType, the
+              // way its own TextField already does.
+              as={Stack as React.ComponentType<React.HTMLAttributes<HTMLElement>>}
               //props={{ spacing: 20, py: 8 }}
               // sectionProps={{
               //   py: {

@@ -9,10 +9,18 @@ import type {HeadingProps} from '@chakra-ui/react'
  * sites. Widening here rather than casting at each of them keeps the JSX
  * identical to v2, which is the point.
  *
+ * `variant` is the same story one prop over, and this fork needs it where
+ * netsnek.com did not: the three handwritten section headlines (Muffin,
+ * Mushroom, Special) are `<Field.Text as={Heading} variant="cursive">`, and
+ * `cursive` is a variant of the site's own heading recipe. v2's `TextProps`
+ * carried `variant` through the same `ThemingProps<'Text'>`; v3's Text has no
+ * recipe, so it went with `size`.
+ *
  * Belongs in jaen's own `TextFieldProps`. Drop this file when it lands there.
  */
 declare module 'jaen' {
   interface TextFieldProps {
     size?: HeadingProps['size']
+    variant?: HeadingProps['variant']
   }
 }

@@ -1,5 +1,12 @@
 import { useAuth } from 'jaen';
-import { Accordion, Box, HStack, Text, useBreakpointValue } from '@chakra-ui/react';
+import {
+  Accordion,
+  Box,
+  HStack,
+  StackProps,
+  Text,
+  useBreakpointValue
+} from '@chakra-ui/react';
 import { FaLink } from '@react-icons/all-files/fa/FaLink';
 import { FC, Fragment, useMemo, useState } from 'react';
 import {
@@ -37,9 +44,13 @@ const PageDirectory: FC<PageDirectoryProps> = ({
   // Keep track of the items that have been expanded by the user
   const [expandedIdx, setExpandedIdx] = useState<number[]>(defaultExpandedIdx);
   const { isAuthenticated, signinRedirect } = useAuth();
+  // v2 was handed the string 'false', which is not a breakpoint name, so no
+  // fallback ever matched and the pre-hydration value came back undefined. v3
+  // types the option and resolves an unmatched name to the widest breakpoint in
+  // the map, so 'md' is what reproduces that same falsy first render.
   const isSmallScreen = useBreakpointValue(
     { base: true, md: false },
-    { fallback: 'false' }
+    { fallback: 'md' }
   );
 
   const updateExpandedIdx = (idx: number, mode: 'toggle' | 'set') => {
@@ -98,7 +109,10 @@ const PageDirectory: FC<PageDirectoryProps> = ({
       variant="leftNav"
       transition="opacity 0.2s ease-in-out, width 0.2s ease-in-out"
       mb={isMobile ? 12 : undefined}
-      value={expandedIdx}
+      // v2 drove the accordion by numeric `index`. v3 drives it by item value,
+      // so the same numbering is carried across as strings and every item
+      // stringifies the index it was handed in generateMenuItem.
+      value={expandedIdx.map(String)}
     >
       {[...data.menu, ...baseMenuItems].map((section, i) => (
         <Fragment key={i}>
@@ -110,7 +124,11 @@ const PageDirectory: FC<PageDirectoryProps> = ({
               mt={i === 0 ? 0 : 9}
               fontSize="sm"
               fontWeight="bold"
-              {...section.styling}
+              // NavMenuSection.styling is a BoxProps, where `direction` is the
+              // CSS writing direction; Stack narrows the same name to a flex
+              // direction. No section supplies either, so the assertion only
+              // bridges the two spellings of one prop name.
+              {...(section.styling as StackProps)}
               color="components.pageDirectory.section.title.color"
               opacity={1}
             >

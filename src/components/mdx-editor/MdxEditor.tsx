@@ -3,13 +3,8 @@ import {
   ButtonGroup,
   Stack,
   Table,
-  Tbody,
-  Td,
   Text,
-  Th,
-  Thead,
-  Tr,
-  List,
+  List
 } from '@chakra-ui/react';
 import { FC } from 'react';
 
@@ -23,6 +18,7 @@ import {
   usePageContext
 } from 'jaen';
 import { MdxField, MdxFieldProps } from 'jaen-fields-mdx';
+import { EditIcon, SettingsIcon } from '../../components/icons/chakra';
 import { Link } from 'gatsby-plugin-jaen';
 import Heading from '../main-content/heading/components/Heading';
 
@@ -34,7 +30,6 @@ import IconCard from '../main-content/icon-card/components/IconCard';
 import ImageCard from '../main-content/image-card/components/ImageCard';
 import { QASMPlayground } from '../main-content/qasm-playground/components/qasm-playground';
 import JaenImage from '../JaenImage';
-import { LuPencil, LuSettings } from 'react-icons/lu';
 
 interface IMdxEditorProps {
   hideHeadingHash?: boolean;
@@ -46,10 +41,10 @@ export const mdxEditorComponents: MdxFieldProps['components'] = {
   p: props => <Text id={props.id} children={props.children} />,
   // LIST
   ul: (props: any) => (
-    <List.Root as='ul' id={props.id} children={props.children}></List.Root>
+    <List.Root as="ul" id={props.id} children={props.children}></List.Root>
   ),
   ol: (props: any) => (
-    <List.Root as='ol' id={props.id} children={props.children}></List.Root>
+    <List.Root as="ol" id={props.id} children={props.children}></List.Root>
   ),
   li: (props: any) => (
     <List.Item id={props.id} children={props.children}></List.Item>
@@ -58,15 +53,23 @@ export const mdxEditorComponents: MdxFieldProps['components'] = {
   table: (props: any) => (
     <Table.Root
       id={props.id}
-      variant="striped"
+      // v3 turns striped from a variant VALUE into a boolean of its own, so it
+      // now stacks on the default line variant instead of replacing it. The
+      // site has no table recipe, so the stripe is v3's bg.muted where v2's
+      // was tinted by the colour scheme; restoring that tint is theme work.
+      striped
       w="fit-content"
       children={props.children}
     />
   ),
-  thead: (props: any) => <Table.Header id={props.id} children={props.children} />,
+  thead: (props: any) => (
+    <Table.Header id={props.id} children={props.children} />
+  ),
   tbody: (props: any) => <Table.Body id={props.id} children={props.children} />,
   tr: (props: any) => <Table.Row id={props.id} children={props.children} />,
-  th: (props: any) => <Table.ColumnHeader id={props.id} children={props.children} />,
+  th: (props: any) => (
+    <Table.ColumnHeader id={props.id} children={props.children} />
+  ),
   td: (props: any) => <Table.Cell id={props.id} children={props.children} />,
   // MISC
   code: ({
@@ -134,14 +137,21 @@ const MdxEditor: FC<IMdxEditorProps> = ({ hideHeadingHash, onMdast }) => {
           <Button
             variant="outline"
             colorPalette={isEditing ? 'red' : undefined}
-            onClick={() => toggleIsEditing()}><LuPencil />{isEditing ? 'Stop Editing' : 'Edit'}</Button>
+            onClick={() => toggleIsEditing()}
+          >
+            <EditIcon />
+            {isEditing ? 'Stop Editing' : 'Edit'}
+          </Button>
 
+          {/* jaen's Link widens its props to anything, so leftIcon type-checks
+              here and then reaches a v3 Button that has no such prop and drops
+              the icon on the floor. As a child it renders again. */}
           <Link
-            leftIcon={<LuSettings />}
             variant="outline"
             as={Button}
             to={`/cms/pages/#${btoa(jaenPage.id)}`}
           >
+            <SettingsIcon />
             Page Settings
           </Link>
         </ButtonGroup>

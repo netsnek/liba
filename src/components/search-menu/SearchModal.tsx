@@ -1,11 +1,10 @@
 import {
   Input,
   InputGroup,
-  InputLeftElement,
   Spinner,
   VStack,
   Dialog,
-  Portal,
+  Portal
 } from '@chakra-ui/react';
 import {
   Dispatch,
@@ -61,13 +60,16 @@ const SearchModal: FC<ISearchModalProps> = ({
   };
 
   return (
-    <Dialog.Root open={isOpen} size='full' onOpenChange={e => {
-      if (!e.open) {
-        onClose();
-      }
-    }}>
+    <Dialog.Root
+      open={isOpen}
+      size="full"
+      onOpenChange={e => {
+        if (!e.open) {
+          onClose();
+        }
+      }}
+    >
       <Portal>
-
         <Dialog.Backdrop />
         <Dialog.Positioner>
           <Dialog.Content
@@ -76,22 +78,33 @@ const SearchModal: FC<ISearchModalProps> = ({
             w={{ base: '95vw', md: '75vw' }}
             h="fit-content"
             minH={0}
-            borderRadius="lg">
+            borderRadius="lg"
+          >
             <Dialog.Body px={4} overflow="hidden" color="shared.text.default">
-              <InputGroup size="sm">
-                <InputLeftElement pointerEvents="none">
-                  {isLoading ? <Spinner boxSize="3" /> : <TbSearch />}
-                </InputLeftElement>
+              {/* InputGroup renders the start element itself and already
+                  gives it pointerEvents="none", which is what the v2
+                  InputLeftElement spelled out by hand. The group's own
+                  size="sm" is gone with it: v3 has no size context to hand
+                  down, and the Input below already carries the size. */}
+              <InputGroup
+                startElement={
+                  isLoading ? <Spinner boxSize="3" /> : <TbSearch />
+                }
+              >
                 <Input
                   ref={inputRef}
                   placeholder="Search"
                   size="sm"
                   borderRadius="lg"
-                  onValueChange={e => {
+                  // Back to onChange: the codemod renamed it to the
+                  // onValueChange of v3's composed inputs, which the plain
+                  // Input does not have, so nothing was listening.
+                  onChange={e => {
                     setSearchQuery(e.target.value);
                   }}
                   defaultValue={defaultQuery}
-                  onKeyDown={handleKeyDown} />
+                  onKeyDown={handleKeyDown}
+                />
               </InputGroup>
               <VStack
                 mt={3}
@@ -118,7 +131,6 @@ const SearchModal: FC<ISearchModalProps> = ({
             </Dialog.Body>
           </Dialog.Content>
         </Dialog.Positioner>
-
       </Portal>
     </Dialog.Root>
   );

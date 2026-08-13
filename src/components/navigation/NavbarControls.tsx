@@ -1,5 +1,5 @@
+import { useColorMode } from 'jaen';
 import { Flex, FlexProps, IconButton } from '@chakra-ui/react';
-import { useColorMode } from "../ui/color-mode";
 import { Dispatch, FC, SetStateAction } from 'react';
 import ThemeChooser from '../ThemeChooser';
 import HideSidebarIcon from '../icons/HideSidebar';
@@ -74,10 +74,13 @@ const NavbarControls: FC<NavbarControlsProps> = ({
           size="sm"
           variant="ghost"
           color="shared.text.default"
-          onClick={() => setIsExpanded(!isExpanded)}><HideSidebarIcon
+          onClick={() => setIsExpanded(!isExpanded)}
+        >
+          <HideSidebarIcon
             transform={!isExpanded ? 'rotate(180deg)' : undefined}
             transition="transform 0.2s ease-in-out"
-          /></IconButton>
+          />
+        </IconButton>
       )}
     </Flex>
   );
