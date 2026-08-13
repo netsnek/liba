@@ -12,9 +12,9 @@ import {
   Button,
   LinkOverlay,
   LinkBox,
-  useColorModeValue,
-  Tooltip
 } from '@chakra-ui/react';
+import { Tooltip } from '@/components/ui/tooltip';
+import { useColorModeValue } from "../ui/color-mode";
 import { FC, useState, useEffect } from 'react';
 import { useContactModal } from '../../services/contact';
 import { FaTwitter } from '@react-icons/all-files/fa/FaTwitter';
@@ -48,7 +48,7 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
     });
   };
 
-  const { isOpen, onOpen, onClose } = useDisclosure();
+  const { open, onOpen, onClose } = useDisclosure();
   const [hamburgerClass, setHamburgerClass] = useState('');
 
   const openDrawer = () => {
@@ -103,13 +103,13 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
         overflow="hidden"
       >
         <Grid
-          as={Container}
           maxW="8xl"
           minH="max(600px, calc(100vh + 15px))"
+          // Set the first row height to 15vh
           templateRows={{
             base: 'auto repeat(7, 1fr)',
             md: 'auto repeat(3, 1fr)'
-          }} // Set the first row height to 15vh
+          }}
           templateColumns={{ base: '1fr', md: '1fr 1fr' }}
           templateAreas={{
             base: `"empty" "services" "team" "portfolio" "blog" "offices" "social"`,
@@ -122,182 +122,189 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
           fontSize={{ base: 'xx-large', md: 'xxx-large' }}
           h="full"
           w="full"
-        >
-          <Box
-            gridArea="empty"
-            h={{ base: '12vh', md: '15vh' }}
-            minH={{ base: '100px', md: '100px' }}
-          />
-          <LinkBox
-            gridArea="services"
-            display="flex"
-            pl={{ base: '8', md: '16' }}
-            alignItems="center"
-            borderWidth="1px"
-            borderStyle="solid"
-            borderRight="1px"
-            borderLeft="0"
-            borderBottom="0"
-            borderColor={useColorModeValue('brand.800', 'gray.600')}
-            transition="color 0.2s"
-            _hover={{
-              color: 'brand.500'
-            }}
-          >
-            <LinkOverlay href="/docs">Über mich</LinkOverlay>
-          </LinkBox>
-          <LinkBox
-            gridArea="team"
-            display="flex"
-            pl={{ base: '8', md: '16' }}
-            alignItems="center"
-            borderWidth="1px"
-            borderStyle="solid"
-            borderBottom="0"
-            borderRight="0"
-            borderLeft={{ base: '1px', md: '0px' }}
-            borderColor={useColorModeValue('brand.800', 'gray.600')}
-            transition="color 0.2s"
-            _hover={{
-              color: 'brand.500'
-            }}
-          >
-            <LinkOverlay
-              href={path === '/docs/workshops/' ? undefined : '/docs/workshops/'}
+          asChild
+        ><Container>
+            <Box
+              gridArea="empty"
+              h={{ base: '12vh', md: '15vh' }}
+              minH={{ base: '100px', md: '100px' }}
+            />
+            <LinkBox
+              gridArea="services"
+              display="flex"
+              pl={{ base: '8', md: '16' }}
+              alignItems="center"
+              borderWidth="1px"
+              borderStyle="solid"
+              borderRight="1px"
+              borderLeft="0"
+              borderBottom="0"
+              borderColor={useColorModeValue('brand.800', 'gray.600')}
+              transition="color 0.2s"
+              _hover={{
+                color: 'brand.500'
+              }}
             >
-              Kurse & Webinare
-            </LinkOverlay>
-          </LinkBox>
-          <LinkBox
-            gridArea="portfolio"
-            display="flex"
-            pl={{ base: '8', md: '16' }}
-            alignItems="center"
-            borderWidth="1px"
-            borderStyle="solid"
-            borderRight="1px"
-            borderLeft="0"
-            borderBottom="0"
-            borderColor={useColorModeValue('brand.800', 'gray.600')}
-            transition="color 0.2s"
-            _hover={{
-              color: 'brand.500'
-            }}
-          >
-            <LinkOverlay href="/recipes/">Rezepte</LinkOverlay>
-          </LinkBox>
-          <LinkBox
-            gridArea="blog"
-            display="flex"
-            pl={{ base: '8', md: '16' }}
-            alignItems="center"
-            borderWidth="1px"
-            borderStyle="solid"
-            borderBottom="1px"
-            borderRight="0"
-            borderLeft={{ base: '1px', md: '0px' }}
-            borderColor={useColorModeValue('brand.800', 'gray.600')}
-            transition="color 0.2s"
-            _hover={{
-              color: 'brand.500'
-            }}
-          >
-            <LinkOverlay href="/docs/">Blog</LinkOverlay>
-          </LinkBox>
-          <Box
-            gridArea="offices"
-            pt={{ base: '8' }}
-            pl={{ base: '8', md: '16' }}
-            borderWidth="1px"
-            borderTop="1px"
-            borderBottom="0"
-            borderRight={{ base: '1px', md: '0px' }}
-            borderLeft="0"
-            borderStyle="solid"
-            borderColor={{ base: 'transparent', md: useColorModeValue('brand.800', 'gray.600') }}
-          >
-            {/* Office information here */}
-            <Text color="white" fontWeight="bold" fontSize="lg" pb="4">
-              Im Herzen von Klagenfurt
-            </Text>
-            {/* <Text color="white" fontSize="md">
-              Hauptquartier
-            </Text> */}
-            <Text color="gray.400" fontSize="md">
-              Sterneckstraße 23/20
-            </Text>
-            <Text color="gray.400" fontSize="md">
-              9020 Klagenfurt, Österreich
-            </Text>
-          </Box>
-          <Box
-            gridArea="social"
-            pt={{ base: '8' }}
-            pl={{ base: '8', md: '16' }}
-            borderWidth="1px"
-            borderTop="0"
-            borderBottom="0"
-            borderRight="0"
-            borderLeft="0"
-            borderStyle="solid"
-            borderColor={useColorModeValue('brand.800', 'gray.600')}
-          >
-            {/* Social media links here */}
-            <Text color="white" fontWeight="bold" fontSize="lg">
-              Folge mir auf
-            </Text>
-            <HStack spacing="8">
-              <LinkBox
-                mr="4"
-                display="flex"
-                transition="color 0.2s"
-                _hover={{
-                  color: 'brand.500'
-                }}
+              <LinkOverlay href="/docs">Über mich</LinkOverlay>
+            </LinkBox>
+            <LinkBox
+              gridArea="team"
+              display="flex"
+              pl={{ base: '8', md: '16' }}
+              alignItems="center"
+              borderWidth="1px"
+              borderStyle="solid"
+              borderBottom="0"
+              borderRight="0"
+              borderLeft={{ base: '1px', md: '0px' }}
+              borderColor={useColorModeValue('brand.800', 'gray.600')}
+              transition="color 0.2s"
+              _hover={{
+                color: 'brand.500'
+              }}
+            >
+              <LinkOverlay
+                href={path === '/docs/workshops/' ? undefined : '/docs/workshops/'}
               >
-                <LinkOverlay href="https://instagram.com/barbara.mauz" isExternal>
-                  <Icon as={FaInstagram} boxSize="6" />
-                </LinkOverlay>
-              </LinkBox>
-              <LinkBox
-                mr="4"
-                display="flex"
-                transition="color 0.2s"
-                _hover={{
-                  color: 'brand.500'
-                }}
-              >
-                <LinkOverlay href="https://www.facebook.com/profile.php?id=61552973278627" isExternal>
-                  <Icon as={FaFacebook} boxSize="6" />
-                </LinkOverlay>
-              </LinkBox>
-              {/* <LinkBox
-                mr="4"
-                display="flex"
-                transition="color 0.2s"
-                _hover={{
-                  color: 'brand.500'
-                }}
-              >
-                <LinkOverlay href="https://twitter.com/netsnek_com" isExternal>
-                  <Icon as={FaTwitter} boxSize="6" />
-                </LinkOverlay>
-              </LinkBox>
-              <LinkBox
-                mr="4"
-                display="flex"
-                transition="color 0.2s"
-                _hover={{
-                  color: 'brand.500'
-                }}
-              >
-                <LinkOverlay href="https://github.com/netsnek" isExternal>
-                  <Icon as={FaGithub} boxSize="6" />
-                </LinkOverlay>
-              </LinkBox> */}
-            </HStack>
-          </Box>
-        </Grid>
+                Kurse & Webinare
+              </LinkOverlay>
+            </LinkBox>
+            <LinkBox
+              gridArea="portfolio"
+              display="flex"
+              pl={{ base: '8', md: '16' }}
+              alignItems="center"
+              borderWidth="1px"
+              borderStyle="solid"
+              borderRight="1px"
+              borderLeft="0"
+              borderBottom="0"
+              borderColor={useColorModeValue('brand.800', 'gray.600')}
+              transition="color 0.2s"
+              _hover={{
+                color: 'brand.500'
+              }}
+            >
+              <LinkOverlay href="/recipes/">Rezepte</LinkOverlay>
+            </LinkBox>
+            <LinkBox
+              gridArea="blog"
+              display="flex"
+              pl={{ base: '8', md: '16' }}
+              alignItems="center"
+              borderWidth="1px"
+              borderStyle="solid"
+              borderBottom="1px"
+              borderRight="0"
+              borderLeft={{ base: '1px', md: '0px' }}
+              borderColor={useColorModeValue('brand.800', 'gray.600')}
+              transition="color 0.2s"
+              _hover={{
+                color: 'brand.500'
+              }}
+            >
+              <LinkOverlay href="/docs/">Blog</LinkOverlay>
+            </LinkBox>
+            <Box
+              gridArea="offices"
+              pt={{ base: '8' }}
+              pl={{ base: '8', md: '16' }}
+              borderWidth="1px"
+              borderTop="1px"
+              borderBottom="0"
+              borderRight={{ base: '1px', md: '0px' }}
+              borderLeft="0"
+              borderStyle="solid"
+              borderColor={{ base: 'transparent', md: useColorModeValue('brand.800', 'gray.600') }}
+            >
+              {/* Office information here */}
+              <Text color="white" fontWeight="bold" fontSize="lg" pb="4">
+                Im Herzen von Klagenfurt
+              </Text>
+              {/* <Text color="white" fontSize="md">
+                Hauptquartier
+              </Text> */}
+              <Text color="gray.400" fontSize="md">
+                Sterneckstraße 23/20
+              </Text>
+              <Text color="gray.400" fontSize="md">
+                9020 Klagenfurt, Österreich
+              </Text>
+            </Box>
+            <Box
+              gridArea="social"
+              pt={{ base: '8' }}
+              pl={{ base: '8', md: '16' }}
+              borderWidth="1px"
+              borderTop="0"
+              borderBottom="0"
+              borderRight="0"
+              borderLeft="0"
+              borderStyle="solid"
+              borderColor={useColorModeValue('brand.800', 'gray.600')}
+            >
+              {/* Social media links here */}
+              <Text color="white" fontWeight="bold" fontSize="lg">
+                Folge mir auf
+              </Text>
+              <HStack gap="8">
+                <LinkBox
+                  mr="4"
+                  display="flex"
+                  transition="color 0.2s"
+                  _hover={{
+                    color: 'brand.500'
+                  }}
+                >
+                  <LinkOverlay
+                    href="https://instagram.com/barbara.mauz"
+                    target='_blank'
+                    rel='noopener noreferrer'>
+                    <Icon boxSize="6" asChild><FaInstagram /></Icon>
+                  </LinkOverlay>
+                </LinkBox>
+                <LinkBox
+                  mr="4"
+                  display="flex"
+                  transition="color 0.2s"
+                  _hover={{
+                    color: 'brand.500'
+                  }}
+                >
+                  <LinkOverlay
+                    href="https://www.facebook.com/profile.php?id=61552973278627"
+                    target='_blank'
+                    rel='noopener noreferrer'>
+                    <Icon boxSize="6" asChild><FaFacebook /></Icon>
+                  </LinkOverlay>
+                </LinkBox>
+                {/* <LinkBox
+                  mr="4"
+                  display="flex"
+                  transition="color 0.2s"
+                  _hover={{
+                    color: 'brand.500'
+                  }}
+                >
+                  <LinkOverlay href="https://twitter.com/netsnek_com" isExternal>
+                    <Icon as={FaTwitter} boxSize="6" />
+                  </LinkOverlay>
+                </LinkBox>
+                <LinkBox
+                  mr="4"
+                  display="flex"
+                  transition="color 0.2s"
+                  _hover={{
+                    color: 'brand.500'
+                  }}
+                >
+                  <LinkOverlay href="https://github.com/netsnek" isExternal>
+                    <Icon as={FaGithub} boxSize="6" />
+                  </LinkOverlay>
+                </LinkBox> */}
+              </HStack>
+            </Box>
+          </Container></Grid>
       </Box>
       {/* The rest of your AltTopNav and navigation components */}
       <Box pos="absolute" top="0" left="0" w="100%">
@@ -417,24 +424,20 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
                 variant="ghost"
                 display={{ base: 'block', lg: 'none' }}
                 ml={4}
-                icon={
-                  <HamburgerMenuIcon
-                    handleClick={toggleMobileMenu}
-                    wrapperProps={{ className: hamburgerClass }}
-                    iconProps={{
-                      // ...hamburgerIconProps,
-                      //boxSize: '6',
-                      //boxSize: '100%',
-                      backgroundColor: isOpen ? 'white' : 'brand.700'
-                    }}
-                  />
-                }
                 filter="drop-shadow(1px 2px 2px rgb(0 0 0 / 0.1))"
                 //variant="ghost"
                 fontWeight={'bold'}
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
-                onClick={toggleMobileMenu}
-              />
+                onClick={toggleMobileMenu}><HamburgerMenuIcon
+                  handleClick={toggleMobileMenu}
+                  wrapperProps={{ className: hamburgerClass }}
+                  iconProps={{
+                    // ...hamburgerIconProps,
+                    //boxSize: '6',
+                    //boxSize: '100%',
+                    backgroundColor: isOpen ? 'white' : 'brand.700'
+                  }}
+                /></IconButton>
             </Flex>
           </HStack>
         </Container>
@@ -515,18 +518,6 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
                 _hover={{
                   bg: 'brand.500'
                 }}
-                icon={
-                  <HamburgerMenuIcon
-                    // handleClick={toggleMobileMenu}
-                    wrapperProps={{ className: hamburgerClass }}
-                    iconProps={{
-                      // ...hamburgerIconProps,
-                      //boxSize: '6',
-                      //boxSize: '100%',
-                      backgroundColor: isOpen ? 'white' : 'brand.700'
-                    }}
-                  />
-                }
                 //filter="drop-shadow(1px 2px 2px rgb(0 0 0 / 0.1))"
 
                 //variant="ghost"
@@ -534,8 +525,16 @@ const AltTopNav: FC<IAltTopNavProps> = ({ path, hamburgerIconProps }) => {
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
                 onClick={toggleMobileMenu}
                 bg={'brand.900'}
-                color={'black'}
-              />
+                color={'black'}><HamburgerMenuIcon
+                  // handleClick={toggleMobileMenu}
+                  wrapperProps={{ className: hamburgerClass }}
+                  iconProps={{
+                    // ...hamburgerIconProps,
+                    //boxSize: '6',
+                    //boxSize: '100%',
+                    backgroundColor: isOpen ? 'white' : 'brand.700'
+                  }}
+                /></IconButton>
             </Flex>
           </HStack>
         </Container>

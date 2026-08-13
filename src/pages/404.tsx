@@ -1,5 +1,5 @@
 import {PageConfig} from 'jaen'
-import {chakra, Box, Heading, Text, Button} from '@chakra-ui/react'
+import { chakra, Box, Heading, Text, Button } from '@chakra-ui/react';
 import {graphql, Link, PageProps} from 'gatsby'
 
 // import HBalloon from '../common/assets/hballoon.inline.svg'
@@ -29,17 +29,14 @@ const Page = (props: PageProps) => {
       <Text color={'gray.500'} mb={6}>
         Diese Seite existiert nicht.
       </Text>
-
       <Button
-        as={Link}
-        to="/"
         bgGradient="linear(to-r, brand.400, brand.500, brand.600)"
         color="white"
-        variant="solid">
-        Zurück zur Startseite
-      </Button>
+        variant="solid"
+        asChild><Link to="/">Zurück zur Startseite
+              </Link></Button>
     </Box>
-  )
+  );
 }
 
 export default Page

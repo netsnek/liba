@@ -1,19 +1,17 @@
-import {AddIcon} from '@chakra-ui/icons'
 import {
   Box,
   Button,
   Menu,
-  MenuButton,
-  MenuItem,
-  MenuList,
   Spacer,
   Tab,
   TabList,
   TabPanel,
   TabPanels,
-  Tabs
-} from '@chakra-ui/react'
+  Tabs,
+  Portal,
+} from '@chakra-ui/react';
 import React, {useState} from 'react'
+import { LuPlus } from 'react-icons/lu';
 
 interface ComponentInfoProps {
   items: Array<{
@@ -23,7 +21,7 @@ interface ComponentInfoProps {
 }
 
 export const ComponentInfo: React.FC<ComponentInfoProps> = ({items}) => (
-  <Menu>
+  <Menu.Root>
     {/* <MenuButton
       as={Button}
       leftIcon={<AddIcon />}
@@ -33,14 +31,14 @@ export const ComponentInfo: React.FC<ComponentInfoProps> = ({items}) => (
       Components
     </MenuButton> */}
 
-    <MenuList>
-      {items.map(item => (
-        <MenuItem key={item.label} onClick={item.onClick}>
-          {item.label}
-        </MenuItem>
-      ))}
-    </MenuList>
-  </Menu>
+    <Portal><Menu.Positioner><Menu.Content>
+          {items.map(item => (
+            <Menu.Item key={item.label} onSelect={item.onClick} value='item-0'>
+              {item.label}
+            </Menu.Item>
+          ))}
+        </Menu.Content></Menu.Positioner></Portal>
+  </Menu.Root>
 )
 
 export interface TabsProps {
@@ -61,18 +59,18 @@ const TabsTemplate: React.FC<TabsProps> = props => {
 
   return (
     <Box position="relative">
-      <Tabs
-        index={selectedTab}
-        onChange={handleTabChange}
+      <Tabs.Root
+        value={selectedTab}
+        onValueChange={handleTabChange}
         pos="relative"
         size="sm">
-        <TabList pos="sticky" top="0" zIndex="1">
+        <Tabs.List pos="sticky" top="0" zIndex="1">
           {props.tabs.map((tab, i) => (
             <Tab key={i}>{tab.label}</Tab>
           ))}
           <Spacer />
           <ComponentInfo items={props.componentsInfo || []} />
-        </TabList>
+        </Tabs.List>
 
         <TabPanels>
           {props.tabs.map((tab, i) => (
@@ -81,9 +79,9 @@ const TabsTemplate: React.FC<TabsProps> = props => {
             </TabPanel>
           ))}
         </TabPanels>
-      </Tabs>
+      </Tabs.Root>
     </Box>
-  )
+  );
 }
 
 export default TabsTemplate

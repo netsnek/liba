@@ -9,8 +9,8 @@ import {
   Grid,
   HStack,
   Center,
-  Button
-} from '@chakra-ui/react'
+  Button,
+} from '@chakra-ui/react';
 import { Field, Head } from 'jaen'
 import { useContactModal } from '../../services/contact';
 

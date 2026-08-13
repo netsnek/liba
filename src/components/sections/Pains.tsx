@@ -9,8 +9,8 @@ import {
   HStack,
   Center,
   Button,
-  Flex
-} from '@chakra-ui/react'
+  Flex,
+} from '@chakra-ui/react';
 import { Field, Head } from 'jaen'
 import { useContactModal } from '../../services/contact';
 

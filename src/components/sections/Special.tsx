@@ -7,8 +7,8 @@ import {
   GridItem,
   Grid,
   HStack,
-  Center
-} from '@chakra-ui/react'
+  Center,
+} from '@chakra-ui/react';
 import { Field } from 'jaen'
 
 const Special = () => {

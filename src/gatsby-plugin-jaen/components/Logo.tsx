@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { Box, chakra } from '@chakra-ui/react'
+import { Box, chakra } from '@chakra-ui/react';
 
 export const Logo = (props: any) => {
   const color = props.color || '#273E53'
@@ -14,13 +14,14 @@ export const Logo = (props: any) => {
       maxH={32}
       viewBox="0 0 125 82"
       //viewBox="-80 0 265 82"
-      sx={{
-        '.squarel': {
+      css={{
+        '& .squarel': {
           fillRule: 'evenodd',
           clipRule: 'evenodd',
           fill: 'none'
         },
-        '.k': {
+
+        '& .k': {
           stroke: '#bae0e2',
           strokeWidth: '15px'
           //strokeDasharray: "5"
@@ -34,7 +35,7 @@ export const Logo = (props: any) => {
       <path d="M61 46L123 46" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
       <path d="M2 46L25 46" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
     </chakra.svg>
-  )
+  );
 }
 
 export default Logo

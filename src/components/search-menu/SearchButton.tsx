@@ -1,7 +1,7 @@
 import { withRedux } from 'jaen';
 import { Button, ButtonProps, Kbd } from '@chakra-ui/react';
 import { FC } from 'react';
-import { SearchIcon } from '@chakra-ui/icons';
+import { LuSearch } from 'react-icons/lu';
 
 interface ISearchButtonProps extends ButtonProps {
   openModal: () => void;

@@ -1,5 +1,16 @@
 import { connectBlock, Field, PageConfig, usePage, usePageContext, useSectionBlockContext, PhotoProvider } from 'jaen';
-import { AspectRatio, Box, chakra, Container, Flex, Grid, Heading, Stack, Text, VStack } from '@chakra-ui/react';
+import {
+  AspectRatio,
+  Box,
+  chakra,
+  Container,
+  Flex,
+  Grid,
+  Heading,
+  Stack,
+  Text,
+  VStack,
+} from '@chakra-ui/react';
 import { PageProps, graphql } from 'gatsby';
 import * as React from 'react';
 import TableOfContent from '../components/navigation/TableOfContent';
@@ -127,12 +138,12 @@ const Step: React.FC<IStepProps> = ({ isLeft, position }) => {
           //borderRight={isLeft ? "none" : "5px solid"}
           >
             <Text
-              as={Heading}
               color="brand.900"
               size="24"
               fontWeight="semibold"
               textAlign={'left'}
-            >{'Schritt ' + position}</Text>
+              asChild
+            ><Heading>{'Schritt ' + position}</Heading></Text>
             <Field.Text
               name="lead"
               fontWeight="semibold"

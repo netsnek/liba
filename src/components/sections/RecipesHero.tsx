@@ -10,7 +10,7 @@ import {
   Image,
   Container,
   chakra,
-  Stack
+  Stack,
 } from '@chakra-ui/react';
 import { FC, useEffect, useMemo, useRef, useState } from 'react';
 
@@ -80,7 +80,6 @@ const RecipesHero: FC = () => {
   return (
     <Box as="header" backgroundColor='#dee9ec'>
       <Grid
-        as={Container}
         maxW="6xl"
         // h={{ base: 'max-content', md: `calc(100vh - ${navOffset} - 200px)` }}
         // minH="700px"
@@ -95,98 +94,95 @@ const RecipesHero: FC = () => {
         pt={{ base: 8, md: 16 }}
         //px={{ base: 8, md: 16 }}
         id="RecipeHero"
+        //p={{ base: 5, lg: 0 }}
+        // pt={`calc(${navOffset})`}
         overflow="hidden"
-      //p={{ base: 5, lg: 0 }}
-      // pt={`calc(${navOffset})`}
-      >
-        <Box
-          // as={FadeIn}
-          position="relative"
-          gridArea="image"
-        >
-          {/* <AspectRatio ratio={1 / 1.04} w="full" h="auto" maxH="700px"> */}
-            <Box position="relative" w="full" h="full">
-              <Box
-                defaultValue="/images/sweets-image-3.png"
-                name="RecipeHeroimage"
-                as={Field.Image}
-                alt="RecipeHero image"
-                objectFit="contain"
-                w="full"
-                h="full"
-                //ml={{ base: 8, md: 16 }}
-                sx={{
-                  //borderRadius: 'md',
-                  //filter: 'drop-shadow(1px 2px 2px rgb(0 0 0 / 0.1))'
-                }}
-              />
-              {/* <Image
-                src="images/header-portrait-image.png"
-                alt="RecipeHero image"
-                objectFit="cover"
-                w="full"
-                h="full"
-                sx={{
-                  //borderRadius: 'md',
-                  //filter: 'drop-shadow(1px 2px 2px rgb(0 0 0 / 0.1))'
-                }}
-              /> */}
-            </Box>
-          {/* </AspectRatio> */}
-        </Box>
-        <VStack
-          // as={FadeIn}
-          pt={`calc(${navOffset})`}
-          spacing={4} align="left"
-          gridArea="content"
-          pr={{ base: 8, md: 16 }}
-        >
-          <Heading
-            as="h3"
-            variant="cursive"
-            size={{ base: 'sm', lg: 'md' }}
-            style={{ animationDelay: '300ms' }}
-            fontWeight="500"
-            //textTransform="uppercase"
-            lineHeight="1.5em"
-            letterSpacing="4.2px"
+        asChild
+      ><Container>
+          <Box
+            // as={FadeIn}
+            position="relative"
+            gridArea="image"
           >
-            Gesund<chakra.span color="brand.500">·</chakra.span>Einfach
-            <chakra.span color="brand.500">·</chakra.span>Ehrlich
-          </Heading>
-          <Field.Text
-            as={Heading}
-            fontSize={{ base: '2xl', lg: '4xl' }}
-            lineHeight={1}
-            fontWeight="900"
-            textAlign="left"
-            name="RecipeHeroTitle"
-            defaultValue="<u>Rezepte</u>"
-          />
-          <Field.Text
-            as={Text}
-            fontSize={'lg'}
-            opacity={0.5}
-            textAlign="left"
-            name="RecipeHeroLead"
-            defaultValue="Werde dir bewusst, wie deine Ernährung Körper und Geist beeinflusst – und erlerne die Kunst, dein Wohlbefinden gezielt zu steuern."
-          />
-        </VStack>
-        <Box gridArea="customer" p={16}>
-          {/* <Text>Customer Testimonials or Data</Text> */}
-          {/* <ScrollArrows isVisible={scrollPos < 100} /> */}
-          <Field.Text
-            as={Heading}
-            fontSize={{ base: '2xl', lg: '4xl' }}
-            lineHeight={1}
-            fontWeight="900"
-            textAlign="center"
-            name="RecipeLead2"
-            defaultValue="Was gibts heute?"
-          />
-          {/* Any additional content for the customer area goes here */}
-        </Box>
-      </Grid>
+            {/* <AspectRatio ratio={1 / 1.04} w="full" h="auto" maxH="700px"> */}
+              <Box position="relative" w="full" h="full">
+                <Box
+                  defaultValue="/images/sweets-image-3.png"
+                  name="RecipeHeroimage"
+                  alt="RecipeHero image"
+                  objectFit="contain"
+                  w="full"
+                  h="full"
+                  //ml={{ base: 8, md: 16 }}
+                  css={{}}
+                  asChild><Field.Image /></Box>
+                {/* <Image
+                  src="images/header-portrait-image.png"
+                  alt="RecipeHero image"
+                  objectFit="cover"
+                  w="full"
+                  h="full"
+                  sx={{
+                    //borderRadius: 'md',
+                    //filter: 'drop-shadow(1px 2px 2px rgb(0 0 0 / 0.1))'
+                  }}
+                /> */}
+              </Box>
+            {/* </AspectRatio> */}
+          </Box>
+          <VStack
+            // as={FadeIn}
+            pt={`calc(${navOffset})`}
+            gap={4} align="left"
+            gridArea="content"
+            pr={{ base: 8, md: 16 }}
+          >
+            <Heading
+              as="h3"
+              variant="cursive"
+              size={{ base: 'sm', lg: 'md' }}
+              style={{ animationDelay: '300ms' }}
+              fontWeight="500"
+              //textTransform="uppercase"
+              lineHeight="1.5em"
+              letterSpacing="4.2px"
+            >
+              Gesund<chakra.span color="brand.500">·</chakra.span>Einfach
+              <chakra.span color="brand.500">·</chakra.span>Ehrlich
+            </Heading>
+            <Field.Text
+              as={Heading}
+              fontSize={{ base: '2xl', lg: '4xl' }}
+              lineHeight={1}
+              fontWeight="900"
+              textAlign="left"
+              name="RecipeHeroTitle"
+              defaultValue="<u>Rezepte</u>"
+            />
+            <Field.Text
+              as={Text}
+              fontSize={'lg'}
+              opacity={0.5}
+              textAlign="left"
+              name="RecipeHeroLead"
+              defaultValue="Werde dir bewusst, wie deine Ernährung Körper und Geist beeinflusst – und erlerne die Kunst, dein Wohlbefinden gezielt zu steuern."
+            />
+          </VStack>
+          <Box gridArea="customer" p={16}>
+            {/* <Text>Customer Testimonials or Data</Text> */}
+            {/* <ScrollArrows isVisible={scrollPos < 100} /> */}
+            <Field.Text
+              as={Heading}
+              fontSize={{ base: '2xl', lg: '4xl' }}
+              lineHeight={1}
+              fontWeight="900"
+              textAlign="center"
+              name="RecipeLead2"
+              defaultValue="Was gibts heute?"
+            />
+            {/* Any additional content for the customer area goes here */}
+          </Box>
+        </Container></Grid>
     </Box>
   );
 };

@@ -1,6 +1,6 @@
 // contact.tsx
 import React, { useMemo } from "react"
-import { useToast } from "@chakra-ui/react"
+import { useToast } from "@chakra-ui/react";
 import { sendTemplateMail } from "gatsby-jaen-mailpress"
 import { useLocation } from "@reach/router"
 import { ContactFormValues, ContactModal } from "../components/ContactModal/ContactModal"

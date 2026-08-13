@@ -15,10 +15,10 @@ import {
   ImageProps,
   Stack,
   StyleProps,
-  Text
+  Text,
 } from '@chakra-ui/react';
-import { EditIcon } from '@chakra-ui/icons';
 import { useMediaModal } from 'jaen';
+import { LuPencil } from 'react-icons/lu';
 
 const InjectImage: React.FC<{
   id: string;
@@ -76,7 +76,6 @@ const InjectImage: React.FC<{
           overflow={'hidden'}
         />
       )}
-
       {inject && (
         <Flex
           position="absolute"
@@ -94,7 +93,7 @@ const InjectImage: React.FC<{
             opacity: 1
           }}
         >
-          <Icon as={EditIcon} w={8} h={8} color="brand.500" />
+          <Icon w={8} h={8} color="brand.500" asChild><EditIcon /></Icon>
         </Flex>
       )}
       {alt && (
@@ -133,8 +132,8 @@ const UncontrolledMdxEditor: FC<IUncontrolledMdxEditorProps> = ({
 }) => {
   return (
     <Stack
-      sx={{
-        '.cm-editor': {
+      css={{
+        '& .cm-editor': {
           height: '60dvh'
         }
       }}

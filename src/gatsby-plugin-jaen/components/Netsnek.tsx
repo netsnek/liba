@@ -8,18 +8,20 @@ export const Logo = (props: any) => {
       width="full"
       height="full"
       viewBox="0 0 475 475"
-      sx={{
-        '.squarel': {
+      css={{
+        '& .squarel': {
           fillRule: 'evenodd',
           clipRule: 'evenodd',
           fill: 'transparent',
         },
-        '.snek': {
+
+        '& .snek': {
           fill: 'currentColor',
         },
-        '.arrows': {
+
+        '& .arrows': {
           fill: 'currentColor',
-        },
+        }
       }}
       {...props}
     >

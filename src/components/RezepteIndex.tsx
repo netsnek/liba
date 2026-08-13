@@ -9,10 +9,10 @@ import {
   Wrap,
   WrapItem,
   Link,
-  Divider,
   Text,
   useBreakpointValue,
   Skeleton,
+  Separator,
 } from '@chakra-ui/react';
 import { ProductCard } from './ProductCard';
 
@@ -103,7 +103,7 @@ const RezepteIndex: FC<IRezepteIndexProps> = ({
   }, []);
 
   return (
-    <VStack spacing={8} align="stretch" {...props}>
+    <VStack gap={8} align="stretch" {...props}>
       {/* Header Section with Link to Blog */}
       {/* <Box textAlign="center" py={4}>
         <Heading as="h1" size="xl">
@@ -117,9 +117,8 @@ const RezepteIndex: FC<IRezepteIndexProps> = ({
           für mehr Inspiration!
         </Text>
       </Box> */}
-
       {/* Tag Filter Buttons */}
-      <Wrap spacing={2} justify="center" mb={4}>
+      <Wrap gap={2} justify="center" mb={4}>
         <WrapItem>
           <Button
             size="sm"
@@ -142,14 +141,13 @@ const RezepteIndex: FC<IRezepteIndexProps> = ({
           </WrapItem>
         ))}
       </Wrap>
-
       {/* Neue Rezepte (New Recipes) Section */}
       {!selectedTag && (
         <>
           <Heading as="h2" size="lg" mt={8}>
             Neue Rezepte
           </Heading>
-          <Skeleton isLoaded={!loading}>
+          <Skeleton loading={!!loading}>
             <Grid
               templateColumns={{
                 sm: 'repeat(1, 1fr)', // Mobile devices: 1 column
@@ -169,16 +167,15 @@ const RezepteIndex: FC<IRezepteIndexProps> = ({
               ))}
             </Grid>
           </Skeleton>
-          <Divider />
+          <Separator />
         </>
       )}
-
       {/* Alphabetical Shortcuts */}
       <Heading as="h2" size="lg" mt={8}>
         Alle Rezepte - nach Buchstaben sortiert
       </Heading>
-      <Skeleton isLoaded={!loading}>
-        <Wrap spacing={2} justify="center" mb={4}>
+      <Skeleton loading={!!loading}>
+        <Wrap gap={2} justify="center" mb={4}>
           {Object.keys(groupedProducts)
             .sort()
             .map((letter) => (
@@ -199,7 +196,6 @@ const RezepteIndex: FC<IRezepteIndexProps> = ({
             ))}
         </Wrap>
       </Skeleton>
-
       {/* Grouped Products by Alphabet */}
       {Object.entries(groupedProducts)
         .sort(([a], [b]) => a.localeCompare(b))
