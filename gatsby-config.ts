@@ -41,9 +41,10 @@ const config: GatsbyConfig = {
         //   project: 'website',
         //   dsn: 'https://37ffbc7589f79cfab5936ce5fca4f310@sentry.cronit.io/10'
         // },
-        googleAnalytics: {
-          trackingIds: ['G-M58K75M9PG']
-        }
+        // No googleAnalytics here on purpose. The id this config carried,
+        // G-M58K75M9PG, is PhotonQ's property and came along with the
+        // template fork. The site has no property of its own. See
+        // gatsby-ssr.tsx for the gtag tags jaen would still write.
       }
     },
     {
